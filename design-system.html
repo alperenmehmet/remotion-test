@@ -1,0 +1,2131 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Short-form Tasarım Sistemi</title>
+    <style>
+      @font-face {
+        font-family: 'Montserrat';
+        font-weight: 500 700;
+        font-style: normal;
+        font-display: block;
+        src: url(fonts/Montserrat-500-700-normal-latin-ext.woff2)
+          format('woff2');
+        unicode-range:
+          U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
+          U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
+          U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+      }
+      @font-face {
+        font-family: 'Montserrat';
+        font-weight: 500 700;
+        font-style: normal;
+        font-display: block;
+        src: url(fonts/Montserrat-500-700-normal-latin.woff2) format('woff2');
+        unicode-range:
+          U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+          U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+          U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      @font-face {
+        font-family: 'Playfair Display';
+        font-weight: 600 700;
+        font-style: italic;
+        font-display: block;
+        src: url(fonts/PlayfairDisplay-600-700-italic-latin-ext.woff2)
+          format('woff2');
+        unicode-range:
+          U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
+          U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
+          U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+      }
+      @font-face {
+        font-family: 'Playfair Display';
+        font-weight: 600 700;
+        font-style: italic;
+        font-display: block;
+        src: url(fonts/PlayfairDisplay-600-700-italic-latin.woff2)
+          format('woff2');
+        unicode-range:
+          U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+          U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+          U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      @font-face {
+        font-family: 'Playfair Display';
+        font-weight: 700;
+        font-style: normal;
+        font-display: block;
+        src: url(fonts/PlayfairDisplay-700-normal-latin-ext.woff2)
+          format('woff2');
+        unicode-range:
+          U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
+          U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
+          U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+      }
+      @font-face {
+        font-family: 'Playfair Display';
+        font-weight: 700;
+        font-style: normal;
+        font-display: block;
+        src: url(fonts/PlayfairDisplay-700-normal-latin.woff2) format('woff2');
+        unicode-range:
+          U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+          U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+          U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      :root {
+        /* cool (primitifler) */
+        --frost: #f7f9fc;
+        --mist: #e8eef7;
+        --steel: #b6c1d3;
+        --slate: #56627a;
+        --ink: #121a2b;
+        --navy: #35425c;
+        --blue: #3171e2;
+        --blue-soft: #bdd3f8;
+        --blue-deep: #1d54b4;
+        --snow: #fcfdff;
+
+        /* board (roller) */
+        --paper-top: var(--frost);
+        --paper-bottom: var(--mist);
+        --dot: var(--steel);
+        --ink-text: var(--ink);
+        --soft: var(--navy);
+        --muted: var(--slate);
+        --line: var(--steel);
+        --card: var(--frost);
+        --highlight: var(--blue-soft);
+        --on-footage: var(--snow);
+
+        --font-sans: 'Montserrat', system-ui, sans-serif;
+        --font-serif: 'Playfair Display', Georgia, serif;
+
+        --radius-md: 8px;
+        --radius-xl: 12px;
+        --radius-2xl: 16px;
+        --radius-3xl: 20px;
+
+        --shadow-media: -14px 18px 40px -10px rgba(18, 26, 43, 0.14);
+        --shadow-caption: 0 4px 18px rgba(18, 26, 43, 0.35);
+        --glow-caption: 0 0 32px rgba(252, 253, 255, 0.45);
+
+        --ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
+        --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+        --ease-transition: cubic-bezier(0.83, 0, 0.17, 1);
+        --ease-caption: cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+      }
+      body {
+        background: var(--frost);
+        color: var(--ink);
+        font: 500 16px/1.65 var(--font-sans);
+        -webkit-font-smoothing: antialiased;
+        counter-reset: bolum;
+      }
+      ::selection {
+        background: var(--blue-soft);
+        color: var(--ink);
+      }
+      :focus-visible {
+        outline: 2px solid var(--blue);
+        outline-offset: 3px;
+      }
+      main {
+        max-width: 1168px;
+        margin: 0 auto;
+        padding: 0 24px 64px;
+      }
+      header {
+        background: var(--ink);
+        color: var(--frost);
+        padding: 112px max(24px, calc((100% - 1120px) / 2));
+      }
+      .eyebrow {
+        font-size: 13px;
+        color: var(--blue-soft);
+        margin-bottom: 32px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+      .eyebrow::before {
+        content: '';
+        width: 40px;
+        height: 2px;
+        background: var(--blue);
+      }
+      h1 {
+        font-size: clamp(52px, 10vw, 128px);
+        line-height: 0.94;
+        letter-spacing: -0.05em;
+      }
+      .serif {
+        font-family: var(--font-serif);
+        font-style: italic;
+        font-weight: 700;
+        letter-spacing: -0.015em;
+      }
+      h1 em {
+        font-style: normal;
+        color: var(--blue-soft);
+      }
+      .band-full {
+        background: linear-gradient(
+          transparent 4%,
+          var(--highlight) 4%,
+          var(--highlight) 96%,
+          transparent 96%
+        );
+        padding: 0 0.2em;
+      }
+      .underline {
+        background: linear-gradient(var(--blue), var(--blue)) 100% 100%/100%
+          0.12em no-repeat;
+        padding-bottom: 0.08em;
+      }
+      .ellipse {
+        position: relative;
+        display: inline-block;
+        margin: 0 1em;
+        white-space: nowrap;
+      }
+      .spec .ellipse svg {
+        position: absolute;
+        left: -1em;
+        top: -0.55em;
+        width: calc(100% + 2em);
+        height: calc(100% + 1.1em);
+        max-width: none;
+        overflow: visible;
+        fill: none;
+        stroke: var(--blue);
+        stroke-width: 3;
+        stroke-linecap: round;
+      }
+      .ellipse path {
+        stroke-dasharray: 1 1;
+      }
+      .band {
+        background: linear-gradient(
+          transparent 44%,
+          var(--highlight) 44%,
+          var(--highlight) 94%,
+          transparent 94%
+        );
+        padding: 0 0.1em;
+      }
+      section {
+        padding: 96px 0 0;
+        scroll-margin-top: 0;
+        counter-increment: bolum;
+      }
+      h2 {
+        font-size: clamp(36px, 5vw, 56px);
+        letter-spacing: -0.045em;
+        line-height: 1.05;
+        margin-bottom: 16px;
+      }
+      h2::before {
+        content: '0' counter(bolum);
+        display: block;
+        font-size: 13px;
+        letter-spacing: 0;
+        color: var(--blue-deep);
+        margin-bottom: 20px;
+      }
+      section:nth-of-type(n + 10) h2::before {
+        content: counter(bolum);
+      }
+      h3 {
+        font-size: 22px;
+        letter-spacing: -0.025em;
+        margin: 56px 0 16px;
+        line-height: 1.3;
+      }
+      .lead {
+        color: var(--slate);
+        max-width: 62ch;
+        margin-bottom: 40px;
+        font-size: 18px;
+      }
+      .grid {
+        display: grid;
+        gap: 24px;
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      }
+      .card {
+        background: var(--snow);
+        border: 1px solid var(--mist);
+        border-radius: var(--radius-xl);
+        box-shadow: var(--shadow-media);
+        padding: 28px;
+      }
+      .card p {
+        color: var(--slate);
+        font-size: 15px;
+        margin-top: 16px;
+      }
+      .palette {
+        grid-template-columns: repeat(auto-fill, minmax(196px, 1fr));
+        gap: 20px;
+      }
+      @media (min-width: 1000px) {
+        .palette {
+          grid-template-columns: repeat(5, 1fr);
+        }
+      }
+      .swatch {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        background: var(--snow);
+        border: 1px solid var(--mist);
+        border-radius: var(--radius-xl);
+        overflow: hidden;
+        text-align: left;
+        font: inherit;
+        color: inherit;
+        cursor: pointer;
+        transition:
+          translate 0.25s var(--ease-enter),
+          box-shadow 0.25s;
+      }
+      .swatch:hover {
+        translate: 0 -4px;
+        box-shadow: var(--shadow-media);
+      }
+      .swatch .chip {
+        display: block;
+        height: 144px;
+        border-bottom: 1px solid var(--mist);
+      }
+      .swatch b {
+        display: block;
+        font-size: 19px;
+        padding: 16px 18px 0;
+      }
+      .swatch code {
+        padding: 0 18px;
+        color: var(--navy);
+        text-transform: uppercase;
+      }
+      .swatch small {
+        display: block;
+        color: var(--slate);
+        font-size: 12px;
+        padding: 14px 18px 0;
+      }
+      .swatch p {
+        font-size: 13px;
+        line-height: 1.5;
+        padding: 6px 18px 20px;
+        color: var(--navy);
+      }
+      code,
+      pre {
+        font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+        font-size: 13px;
+      }
+      pre {
+        background: var(--ink);
+        color: var(--mist);
+        border-radius: var(--radius-xl);
+        padding: 32px;
+        overflow-x: auto;
+        line-height: 1.7;
+      }
+      .scroll {
+        overflow-x: auto;
+        background: var(--snow);
+        border: 1px solid var(--mist);
+        border-radius: var(--radius-xl);
+        padding: 4px 24px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 14px;
+        min-width: 520px;
+        font-variant-numeric: tabular-nums;
+      }
+      th,
+      td {
+        text-align: left;
+        padding: 15px 16px 15px 0;
+        border-bottom: 1px solid var(--mist);
+        vertical-align: top;
+      }
+      tbody tr:last-child td {
+        border-bottom: 0;
+      }
+      td:first-child {
+        font-weight: 700;
+      }
+      th {
+        color: var(--slate);
+        font-weight: 700;
+        font-size: 12px;
+      }
+      ul {
+        list-style: none;
+        max-width: 76ch;
+      }
+      li {
+        margin: 12px 0;
+        padding-left: 28px;
+        position: relative;
+      }
+      li::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 0.8em;
+        width: 12px;
+        height: 2px;
+        background: var(--blue);
+      }
+      section > p {
+        max-width: 76ch;
+      }
+      .family {
+        padding: 48px 0 20px;
+      }
+      .family h3 {
+        margin: 0;
+        font-size: 30px;
+      }
+      .family p {
+        color: var(--slate);
+        font-size: 14px;
+      }
+      .face {
+        border-top: 1px solid var(--steel);
+        padding: 24px 0 36px;
+      }
+      .face small {
+        display: block;
+        font-size: 12px;
+        color: var(--blue-deep);
+        margin-bottom: 16px;
+      }
+      .face div {
+        font-size: clamp(30px, 5vw, 60px);
+        line-height: 1.15;
+        letter-spacing: -0.025em;
+      }
+      .spec {
+        font-size: 34px;
+        line-height: 1.15;
+        overflow-wrap: anywhere;
+      }
+      .stage {
+        border-radius: var(--radius-xl);
+        box-shadow: var(--shadow-media);
+        aspect-ratio: 9/12;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        line-height: 1;
+        position: relative;
+        overflow: hidden;
+      }
+      .footage {
+        background: linear-gradient(160deg, #5b6882, #1c2538);
+        color: var(--snow);
+        text-shadow: var(--shadow-caption);
+      }
+      .plate {
+        background: linear-gradient(var(--frost), var(--mist));
+        color: var(--ink);
+      }
+      .stage canvas {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+      .stage > div {
+        position: relative;
+        text-align: center;
+      }
+      .small {
+        font-size: 32px;
+        letter-spacing: -0.035em;
+      }
+      .hero {
+        font-size: 42px;
+        letter-spacing: -0.045em;
+      }
+      .tag {
+        border: 1px solid var(--steel);
+        position: absolute !important;
+        left: 16px;
+        bottom: 16px;
+        font: 500 12px var(--font-sans);
+        text-shadow: none;
+        background: var(--snow);
+        color: var(--ink);
+        padding: 6px 12px;
+        border-radius: var(--radius-md);
+      }
+      .box {
+        height: 136px;
+        background: var(--snow);
+        box-shadow: var(--shadow-media);
+        display: grid;
+        place-items: center;
+        border: 1px solid var(--steel);
+        font-size: 20px;
+      }
+      .box > b {
+        align-self: center;
+        justify-self: center;
+      }
+      .box {
+        aspect-ratio: 9/16;
+        height: auto !important;
+        position: relative;
+        overflow: hidden;
+      }
+      .box svg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        max-width: none;
+      }
+      .px {
+        margin-top: 20px;
+        font-size: 16px;
+      }
+      .track {
+        height: 104px;
+        position: relative;
+        overflow: hidden;
+        margin: 4px 0;
+      }
+      .pill {
+        position: absolute;
+        left: 35%;
+        top: 14px;
+        padding: 8px 20px;
+        background: var(--snow);
+        border: 1px solid var(--mist);
+        border-radius: var(--radius-xl);
+        box-shadow: var(--shadow-media);
+        font-weight: 700;
+      }
+      .card small {
+        color: var(--slate);
+        font-size: 13px;
+      }
+      button.play {
+        background: var(--ink);
+        color: var(--snow);
+        border: 0;
+        border-radius: var(--radius-xl);
+        padding: 14px 24px;
+        font: 700 14px var(--font-sans);
+        cursor: pointer;
+        margin: 0 0 24px;
+        transition: background 0.2s;
+      }
+      button.play:hover {
+        background: var(--blue-deep);
+      }
+      .claude {
+        background: var(--snow);
+        border: 2px solid var(--line);
+        border-radius: 40px;
+        box-shadow: var(--shadow-media);
+        padding: 36px 36px 24px;
+        max-width: 640px;
+      }
+      .claude p {
+        color: var(--muted);
+        min-height: 90px;
+        font-size: 20px;
+      }
+      .row {
+        display: flex;
+        gap: 18px;
+        align-items: center;
+      }
+      .row i {
+        flex: 1;
+      }
+      .under {
+        max-width: 640px;
+        display: flex;
+        gap: 12px;
+        padding: 16px 36px;
+        font-size: 16px;
+      }
+      .under i {
+        flex: 1;
+      }
+      #toast {
+        position: fixed;
+        bottom: 24px;
+        left: 50%;
+        translate: -50% 0;
+        background: var(--ink);
+        color: var(--snow);
+        padding: 12px 20px;
+        border-radius: var(--radius-xl);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.2s;
+      }
+      svg {
+        max-width: 100%;
+        height: auto;
+        display: block;
+      }
+      #pencil {
+        overflow: visible;
+        margin: 12px 0;
+      }
+      @media (max-width: 600px) {
+        header {
+          padding-top: 64px;
+          padding-bottom: 64px;
+        }
+        section {
+          padding-top: 80px;
+        }
+        .palette {
+          grid-template-columns: 1fr 1fr;
+          gap: 12px;
+        }
+        .swatch .chip {
+          height: 96px;
+        }
+        .claude {
+          padding: 24px;
+        }
+        .under {
+          padding: 16px 8px;
+          flex-wrap: wrap;
+        }
+      }
+      .bgs {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .bgs figcaption {
+        margin-top: 14px;
+        font-size: 13px;
+        color: var(--slate);
+      }
+      .bgs figcaption b {
+        display: block;
+        font-size: 16px;
+        color: var(--ink);
+      }
+      .stage.bg9 {
+        aspect-ratio: 9/16;
+      }
+      .stage.light {
+        background: var(--frost);
+        color: var(--ink);
+        border: 1px solid var(--steel);
+      }
+      .stage.dark {
+        background: var(--ink);
+        color: var(--snow);
+        --highlight: var(--blue-deep);
+      }
+      .pairgrid {
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      }
+      @media (max-width: 700px) {
+        .bgs {
+          grid-template-columns: 1fr 1fr;
+          gap: 12px;
+        }
+        .bgs .small {
+          font-size: 20px;
+        }
+        .bgs .hero {
+          font-size: 26px !important;
+        }
+        .bgs .tag {
+          left: 8px;
+          bottom: 8px;
+          font-size: 10px;
+        }
+      }
+      .layout {
+        display: grid;
+        gap: 32px;
+        align-items: stretch;
+      }
+      .map {
+        width: 100%;
+        border-radius: var(--radius-xl);
+        box-shadow: var(--shadow-media);
+      }
+      .zones {
+        display: grid;
+        gap: 20px;
+      }
+      .zone {
+        background: var(--snow);
+        border: 1px solid var(--mist);
+        border-radius: var(--radius-xl);
+        padding: 24px 28px;
+      }
+      .zone h3 {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin: 0 !important;
+        font-size: 22px !important;
+      }
+      .zone i {
+        flex: none;
+        display: grid;
+        place-items: center;
+        width: 34px;
+        height: 34px;
+        border-radius: var(--radius-md);
+        font-style: normal;
+        font-size: 15px;
+      }
+      .z1 {
+        background: var(--blue-soft);
+        color: var(--ink);
+      }
+      .z2 {
+        border: 2px dashed var(--navy);
+        color: var(--ink);
+      }
+      .z3 {
+        background: var(--blue);
+        color: var(--snow);
+      }
+      .z0 {
+        background: var(--steel);
+        color: var(--ink);
+      }
+      .zone p {
+        color: var(--slate);
+        font-size: 15px;
+        margin: 10px 0 12px;
+      }
+      .zone dl div {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 8px 0;
+        border-top: 1px solid var(--mist);
+        font-size: 15px;
+      }
+      .zone dd {
+        font-weight: 700;
+        text-align: right;
+      }
+      #vurgu .grid {
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)) !important;
+      }
+      /* ekran başına bir bölüm */
+      header {
+        height: 100vh;
+        height: 100svh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding-top: 0;
+        padding-bottom: 0;
+      }
+      @media (min-width: 900px) {
+        html {
+          scroll-snap-type: y mandatory;
+        }
+        header,
+        section {
+          scroll-snap-align: start;
+          scroll-snap-stop: always;
+        }
+        main {
+          max-width: none;
+          padding: 0;
+        }
+        section {
+          height: 100vh;
+          height: 100svh;
+          padding: 0;
+          position: relative;
+          overflow: hidden;
+        }
+        .fit {
+          position: absolute;
+          left: 50%;
+          top: 50%;
+          width: 1520px;
+          translate: -50% -50%;
+          display: flow-root;
+        }
+        .fit h2 {
+          font-size: 52px;
+          margin-bottom: 8px;
+        }
+        .fit h2::before {
+          margin-bottom: 8px;
+        }
+        .fit h3 {
+          font-size: 19px;
+          margin: 24px 0 10px;
+        }
+        .fit .lead {
+          max-width: none;
+          margin-bottom: 24px;
+        }
+        .fit li {
+          margin: 6px 0;
+          font-size: 15px;
+        }
+        .fit th,
+        .fit td {
+          padding: 8px 12px 8px 0;
+        }
+        .fit table {
+          min-width: 0;
+        }
+        .fit .scroll {
+          padding: 2px 20px;
+        }
+        .fit .cols {
+          display: grid;
+          gap: 32px;
+          align-items: start;
+        }
+        .fit .cols > div {
+          min-width: 0;
+        }
+        .fit .cols > div > :first-child {
+          margin-top: 0;
+        }
+        .fit .palette {
+          grid-template-columns: repeat(5, 1fr);
+          gap: 16px;
+        }
+        .fit .swatch .chip {
+          height: 84px;
+        }
+        .fit .swatch b {
+          padding-top: 10px;
+        }
+        .fit .swatch small {
+          padding-top: 6px;
+        }
+        .fit .swatch p {
+          padding-bottom: 12px;
+        }
+
+        #font .cols {
+          grid-template-columns: 1.15fr 1fr;
+          gap: 56px;
+        }
+        .fit .family {
+          padding: 0 0 8px;
+        }
+        .fit .family ~ .family {
+          padding-top: 16px;
+        }
+        .fit .face {
+          padding: 12px 0 14px;
+        }
+        .fit .face small {
+          margin-bottom: 4px;
+        }
+        .fit .face div {
+          font-size: 30px;
+        }
+        #plate .bgs {
+          grid-template-columns: repeat(6, 1fr);
+          gap: 16px;
+        }
+        #altyazi .bgs {
+          grid-template-columns: repeat(6, 1fr);
+          gap: 16px;
+        }
+        #altyazi .stage {
+          aspect-ratio: 9/13;
+        }
+        #altyazi .small {
+          font-size: 24px;
+        }
+        #altyazi .hero {
+          font-size: 31px !important;
+        }
+        #altyazi .tag {
+          left: 8px;
+          bottom: 8px;
+          font-size: 10px;
+          padding: 4px 8px;
+        }
+        #vurgu .grid {
+          grid-template-columns: 1fr 1fr !important;
+          gap: 24px;
+        }
+        #vurgu .spec {
+          padding: 28px 0 18px;
+        }
+        #vurgu h2 {
+          margin-bottom: 24px;
+        }
+        #sekil h2,
+        #renk h2 {
+          margin-bottom: 28px;
+        }
+        #renk .swatch .chip {
+          height: 196px;
+        }
+        #renk .swatch b {
+          font-size: 26px;
+          padding-top: 16px;
+        }
+        #renk .swatch code {
+          font-size: 17px;
+        }
+        #renk .swatch p {
+          font-size: 17px;
+          padding-top: 10px;
+          padding-bottom: 20px;
+        }
+        #sekil .grid {
+          grid-template-columns: repeat(3, 260px);
+          gap: 32px;
+        }
+        #yerlesim .layout {
+          grid-template-columns: 400px 1fr;
+          gap: 48px;
+        }
+        #yerlesim .zones {
+          grid-template-columns: 1fr 1fr;
+          align-content: start;
+        }
+        #hareket .cols {
+          grid-template-columns: 1fr 1fr;
+        }
+        #hareket .cols {
+          margin-top: 28px;
+        }
+        #hareket .card {
+          padding: 18px 24px;
+        }
+        #hareket .track {
+          margin: 0;
+          height: 88px;
+        }
+        #sahne .cols {
+          grid-template-columns: 640px 1fr;
+        }
+        #kod pre {
+          columns: 3;
+          column-gap: 32px;
+          font-size: 12px;
+          padding: 28px;
+        }
+      }
+      /* ortak sayfa iskeleti: 1600×900, kenar 72, başlık–içerik arası 40 */
+      @media (min-width: 900px) {
+        section .fit {
+          width: 1600px;
+          height: 900px;
+          padding: 72px;
+          display: flex;
+          flex-direction: column;
+        }
+        section .fit > h2 {
+          margin: 0 0 40px !important;
+          padding: 0;
+          font-size: 52px;
+          line-height: 1;
+        }
+        section .fit > h2::before {
+          line-height: 1;
+          margin: 0 0 14px;
+        }
+        section .fit > .lead {
+          position: absolute;
+          right: 72px;
+          top: 104px;
+          margin: 0;
+          line-height: 1;
+          max-width: none;
+        }
+        section .fit > #replay {
+          position: absolute;
+          right: 72px;
+          top: 90px;
+          margin: 0;
+        }
+        section .fit > .grid,
+        section .fit > .cols,
+        section .fit > .layout {
+          flex: 1;
+          min-height: 0;
+          margin: 0;
+        }
+        #renk .palette {
+          grid-template-rows: 1fr 1fr;
+          gap: 20px;
+        }
+        #renk .swatch {
+          min-height: 0;
+        }
+        #renk .swatch .chip {
+          flex: 1;
+          height: auto;
+          min-height: 0;
+        }
+        #font .cols {
+          grid-template-columns: 1.15fr 1fr;
+          gap: 64px;
+          align-items: stretch;
+        }
+        #font .cols > div {
+          display: flex;
+          flex-direction: column;
+        }
+        #font .family {
+          padding: 0 0 8px;
+        }
+        #font .family ~ .family {
+          padding-top: 20px;
+        }
+        #font .face {
+          flex: 1;
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+          padding: 0;
+        }
+        #font .cols > div > .scroll {
+          flex: 1;
+          display: flex;
+        }
+        #font .scroll table {
+          height: 100%;
+        }
+        #font td {
+          vertical-align: middle;
+        }
+        #plate .bgs,
+        #altyazi .bgs {
+          grid-template-columns: repeat(6, 1fr);
+          grid-template-rows: auto;
+          gap: 20px;
+          align-items: start;
+          align-content: start;
+        }
+        #plate figure,
+        #altyazi figure {
+          display: flex;
+          flex-direction: column;
+          min-height: 0;
+        }
+        #plate .stage,
+        #altyazi .stage {
+          flex: none;
+          width: 100%;
+          aspect-ratio: 9/16;
+        }
+        .stage canvas.bg {
+          object-fit: cover;
+        }
+        #vurgu .grid {
+          grid-template-columns: repeat(4, 1fr) !important;
+          grid-template-rows: auto;
+          align-content: start;
+          gap: 20px;
+        }
+        #vurgu .stage {
+          width: 100%;
+          height: auto;
+          aspect-ratio: 9/16;
+        }
+        #plate figcaption {
+          height: 26px;
+          flex: none;
+        }
+        #sekil .grid {
+          grid-template-columns: repeat(3, 380px);
+          grid-template-rows: minmax(0, 1fr);
+          justify-content: space-between;
+          align-items: stretch;
+        }
+        #sekil .grid > div {
+          display: flex;
+          flex-direction: column;
+          min-height: 0;
+        }
+        #sekil .box {
+          flex: 1;
+          aspect-ratio: auto;
+          min-height: 0;
+        }
+        #sekil .px {
+          margin-bottom: 0;
+        }
+        #yerlesim .layout {
+          grid-template-columns: auto 1fr;
+          grid-template-rows: minmax(0, 1fr);
+          gap: 48px;
+        }
+        #yerlesim .map {
+          height: 100%;
+          width: auto;
+          max-width: none;
+          aspect-ratio: 9/16;
+          min-height: 0;
+        }
+        #yerlesim .zones {
+          grid-template-rows: 1fr 1fr;
+          align-content: stretch;
+          min-height: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <p class="eyebrow">Reels ve Shorts</p>
+      <h1>Short-form<br /><em>tasarım sistemi</em></h1>
+    </header>
+    <main>
+      <section id="renk">
+        <div class="fit">
+          <h2>Renkler</h2>
+          <div class="grid palette">
+            <button class="swatch" data-hex="#F7F9FC">
+              <span class="chip" style="background: #f7f9fc"></span><b>frost</b
+              ><code>#F7F9FC</code>
+              <p>Açık zemin</p></button
+            ><button class="swatch" data-hex="#E8EEF7">
+              <span class="chip" style="background: #e8eef7"></span><b>mist</b
+              ><code>#E8EEF7</code>
+              <p>İkincil zemin</p></button
+            ><button class="swatch" data-hex="#B6C1D3">
+              <span class="chip" style="background: #b6c1d3"></span><b>steel</b
+              ><code>#B6C1D3</code>
+              <p>Noktalar, çizgiler</p></button
+            ><button class="swatch" data-hex="#56627A">
+              <span class="chip" style="background: #56627a"></span><b>slate</b
+              ><code>#56627A</code>
+              <p>Soluk yazı</p></button
+            ><button class="swatch" data-hex="#121A2B">
+              <span class="chip" style="background: #121a2b"></span><b>ink</b
+              ><code>#121A2B</code>
+              <p>Ana yazı</p></button
+            ><button class="swatch" data-hex="#35425C">
+              <span class="chip" style="background: #35425c"></span><b>navy</b
+              ><code>#35425C</code>
+              <p>İkincil koyu</p></button
+            ><button class="swatch" data-hex="#3171E2">
+              <span class="chip" style="background: #3171e2"></span><b>blue</b
+              ><code>#3171E2</code>
+              <p>Ana vurgu</p></button
+            ><button class="swatch" data-hex="#BDD3F8">
+              <span class="chip" style="background: #bdd3f8"></span
+              ><b>blue soft</b><code>#BDD3F8</code>
+              <p>Açık bant</p></button
+            ><button class="swatch" data-hex="#1D54B4">
+              <span class="chip" style="background: #1d54b4"></span
+              ><b>blue deep</b><code>#1D54B4</code>
+              <p>Koyu bant</p></button
+            ><button class="swatch" data-hex="#FCFDFF">
+              <span class="chip" style="background: #fcfdff"></span><b>snow</b
+              ><code>#FCFDFF</code>
+              <p>Açık yazı</p>
+            </button>
+          </div>
+        </div>
+      </section>
+      <section id="font">
+        <div class="fit">
+          <h2>Fontlar</h2>
+          <div class="cols">
+            <div>
+              <div class="family">
+                <h3>Montserrat</h3>
+                <p>Altyazı, başlık, sayılar, arayüz</p>
+              </div>
+              <div class="face">
+                <small>Medium 500</small>
+                <div
+                  style="
+                    font-family: var(--font-sans);
+                    font-weight: 500;
+                    font-style: normal;
+                  "
+                >
+                  Pijamalı hasta yağız şoföre çabucak güvendi
+                </div>
+              </div>
+              <div class="face">
+                <small>Bold 700</small>
+                <div
+                  style="
+                    font-family: var(--font-sans);
+                    font-weight: 700;
+                    font-style: normal;
+                  "
+                >
+                  Pijamalı hasta yağız şoföre çabucak güvendi
+                </div>
+              </div>
+              <div class="family">
+                <h3>Playfair Display</h3>
+                <p>Yalnızca vurgu</p>
+              </div>
+              <div class="face">
+                <small>SemiBold 600 Italic</small>
+                <div
+                  style="
+                    font-family: var(--font-serif);
+                    font-weight: 600;
+                    font-style: italic;
+                  "
+                >
+                  Pijamalı hasta yağız şoföre çabucak güvendi
+                </div>
+              </div>
+              <div class="face">
+                <small>Bold 700</small>
+                <div
+                  style="
+                    font-family: var(--font-serif);
+                    font-weight: 700;
+                    font-style: normal;
+                  "
+                >
+                  Pijamalı hasta yağız şoföre çabucak güvendi
+                </div>
+              </div>
+              <div class="face">
+                <small>Bold 700 Italic</small>
+                <div
+                  style="
+                    font-family: var(--font-serif);
+                    font-weight: 700;
+                    font-style: italic;
+                  "
+                >
+                  Pijamalı hasta yağız şoföre çabucak güvendi
+                </div>
+              </div>
+            </div>
+            <div>
+              <h3>Kurallar</h3>
+              <ul>
+                <li>
+                  Serif hiçbir zaman tüm satır ya da blok için kullanılmaz.
+                </li>
+                <li>Sayılar her zaman sans.</li>
+                <li>
+                  Serif italik, altyazıların en fazla %10'una uygulanır;
+                  yalnızca Reels/Shorts'un konusuna göre en dikkat çeken
+                  kelimelerde.
+                </li>
+              </ul>
+              <h3>Tip ölçeği</h3>
+              <div class="scroll">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Kullanım</th>
+                      <th>Boyut</th>
+                      <th>Tracking</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Altyazı, küçük satır</td>
+                      <td>64 px</td>
+                      <td>−0.035em</td>
+                    </tr>
+                    <tr>
+                      <td>Altyazı, büyük kelime</td>
+                      <td>84 px</td>
+                      <td>−0.045em</td>
+                    </tr>
+                    <tr>
+                      <td>Altyazı, serif büyük kelime</td>
+                      <td>84 px</td>
+                      <td>−0.01em</td>
+                    </tr>
+                    <tr>
+                      <td>Hook altyazısı</td>
+                      <td>80 / 108 px</td>
+                      <td>aynı</td>
+                    </tr>
+                    <tr>
+                      <td>Vurgu kelimeleri</td>
+                      <td>88 / 120 px</td>
+                      <td>−0.045em</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="plate">
+        <div class="fit">
+          <h2>Plate</h2>
+          <div class="grid bgs">
+            <figure>
+              <div class="stage bg9 light">
+                <canvas
+                  class="bg"
+                  data-bg="wave"
+                  data-mode="light"
+                  role="img"
+                  aria-label="Dalga, light"
+                ></canvas>
+              </div>
+              <figcaption><b>Dalga · light</b></figcaption>
+            </figure>
+            <figure>
+              <div class="stage bg9 light">
+                <canvas
+                  class="bg"
+                  data-bg="grid"
+                  data-mode="light"
+                  role="img"
+                  aria-label="Seyrek nokta, light"
+                ></canvas>
+              </div>
+              <figcaption><b>Seyrek nokta · light</b></figcaption>
+            </figure>
+            <figure>
+              <div class="stage bg9 light">
+                <canvas
+                  class="bg"
+                  data-bg="fine"
+                  data-mode="light"
+                  role="img"
+                  aria-label="Sık nokta, light"
+                ></canvas>
+              </div>
+              <figcaption><b>Sık nokta · light</b></figcaption>
+            </figure>
+            <figure>
+              <div class="stage bg9 dark">
+                <canvas
+                  class="bg"
+                  data-bg="wave"
+                  data-mode="dark"
+                  role="img"
+                  aria-label="Dalga, dark"
+                ></canvas>
+              </div>
+              <figcaption><b>Dalga · dark</b></figcaption>
+            </figure>
+            <figure>
+              <div class="stage bg9 dark">
+                <canvas
+                  class="bg"
+                  data-bg="grid"
+                  data-mode="dark"
+                  role="img"
+                  aria-label="Seyrek nokta, dark"
+                ></canvas>
+              </div>
+              <figcaption><b>Seyrek nokta · dark</b></figcaption>
+            </figure>
+            <figure>
+              <div class="stage bg9 dark">
+                <canvas
+                  class="bg"
+                  data-bg="fine"
+                  data-mode="dark"
+                  role="img"
+                  aria-label="Sık nokta, dark"
+                ></canvas>
+              </div>
+              <figcaption><b>Sık nokta · dark</b></figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+      <section id="altyazi">
+        <div class="fit">
+          <h2>Altyazı</h2>
+          <div class="grid bgs">
+            <figure>
+              <div class="stage bg9 light">
+                <canvas class="bg" data-bg="wave" data-mode="light"></canvas>
+                <div>
+                  <div class="small">tutarlı</div>
+                  <div class="hero serif" style="font-size: 52px">
+                    görseller
+                  </div>
+                  <div class="hero" style="margin-top: 56px">
+                    <span class="band">üretmek</span>
+                  </div>
+                  <div class="small">için</div>
+                </div>
+                <span class="tag">Dalga · light</span>
+              </div>
+            </figure>
+            <figure>
+              <div class="stage bg9 light">
+                <canvas class="bg" data-bg="grid" data-mode="light"></canvas>
+                <div>
+                  <div class="small">tutarlı</div>
+                  <div class="hero serif" style="font-size: 52px">
+                    görseller
+                  </div>
+                  <div class="hero" style="margin-top: 56px">
+                    <span class="band">üretmek</span>
+                  </div>
+                  <div class="small">için</div>
+                </div>
+                <span class="tag">Seyrek nokta · light</span>
+              </div>
+            </figure>
+            <figure>
+              <div class="stage bg9 light">
+                <canvas class="bg" data-bg="fine" data-mode="light"></canvas>
+                <div>
+                  <div class="small">tutarlı</div>
+                  <div class="hero serif" style="font-size: 52px">
+                    görseller
+                  </div>
+                  <div class="hero" style="margin-top: 56px">
+                    <span class="band">üretmek</span>
+                  </div>
+                  <div class="small">için</div>
+                </div>
+                <span class="tag">Sık nokta · light</span>
+              </div>
+            </figure>
+            <figure>
+              <div class="stage bg9 dark">
+                <canvas class="bg" data-bg="wave" data-mode="dark"></canvas>
+                <div>
+                  <div class="small">tutarlı</div>
+                  <div class="hero serif" style="font-size: 52px">
+                    görseller
+                  </div>
+                  <div class="hero" style="margin-top: 56px">
+                    <span class="band">üretmek</span>
+                  </div>
+                  <div class="small">için</div>
+                </div>
+                <span class="tag">Dalga · dark</span>
+              </div>
+            </figure>
+            <figure>
+              <div class="stage bg9 dark">
+                <canvas class="bg" data-bg="grid" data-mode="dark"></canvas>
+                <div>
+                  <div class="small">tutarlı</div>
+                  <div class="hero serif" style="font-size: 52px">
+                    görseller
+                  </div>
+                  <div class="hero" style="margin-top: 56px">
+                    <span class="band">üretmek</span>
+                  </div>
+                  <div class="small">için</div>
+                </div>
+                <span class="tag">Seyrek nokta · dark</span>
+              </div>
+            </figure>
+            <figure>
+              <div class="stage bg9 dark">
+                <canvas class="bg" data-bg="fine" data-mode="dark"></canvas>
+                <div>
+                  <div class="small">tutarlı</div>
+                  <div class="hero serif" style="font-size: 52px">
+                    görseller
+                  </div>
+                  <div class="hero" style="margin-top: 56px">
+                    <span class="band">üretmek</span>
+                  </div>
+                  <div class="small">için</div>
+                </div>
+                <span class="tag">Sık nokta · dark</span>
+              </div>
+            </figure>
+          </div>
+        </div>
+      </section>
+      <section id="vurgu">
+        <div class="fit">
+          <h2>Vurgu</h2>
+          <button class="play" id="replay">Animasyonu oynat</button>
+          <div class="grid">
+            <div class="stage light">
+              <canvas class="bg" data-bg="fine" data-mode="light"></canvas>
+              <div class="spec"><span class="band">Nano Banana</span></div>
+              <span class="tag">Highlighter band</span>
+            </div>
+            <div class="stage light">
+              <canvas class="bg" data-bg="fine" data-mode="light"></canvas>
+              <div class="spec"><span class="band-full">Nano Banana</span></div>
+              <span class="tag">Full band</span>
+            </div>
+            <div class="stage light">
+              <canvas class="bg" data-bg="fine" data-mode="light"></canvas>
+              <div class="spec"><span class="underline">Nano Banana</span></div>
+              <span class="tag">Underline</span>
+            </div>
+            <div class="stage light">
+              <canvas class="bg" data-bg="fine" data-mode="light"></canvas>
+              <div class="spec">
+                <span class="ellipse"
+                  >Nano Banana<svg
+                    viewBox="0 0 300 90"
+                    preserveAspectRatio="none"
+                    aria-hidden="true"
+                  >
+                    <path
+                      pathLength="1"
+                      d="M205 11C130 0 22 12 9 43C-3 74 78 86 160 83C244 80 296 65 292 41C288 17 214 5 118 10"
+                    /></svg
+                ></span>
+              </div>
+              <span class="tag">Ellipse</span>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="sekil">
+        <div class="fit">
+          <h2>Radius ve gölge</h2>
+          <div class="grid">
+            <div>
+              <div class="box" style="border-radius: 8px">
+                <svg
+                  viewBox="0 0 270 480"
+                  preserveAspectRatio="xMidYMin slice"
+                  aria-hidden="true"
+                >
+                  <rect
+                    x="0"
+                    y="0"
+                    width="270"
+                    height="480"
+                    rx="0"
+                    fill="#e8eef7"
+                  />
+                  <rect
+                    x="18"
+                    y="22"
+                    width="76"
+                    height="28"
+                    rx="14"
+                    fill="#121a2b"
+                  />
+                  <circle cx="34" cy="36" r="5" fill="#3171e2" />
+                  <rect
+                    x="46"
+                    y="33"
+                    width="34"
+                    height="6"
+                    rx="3"
+                    fill="#fcfdff"
+                  />
+                  <rect
+                    x="18"
+                    y="66"
+                    width="234"
+                    height="330"
+                    rx="10"
+                    fill="#fcfdff"
+                  />
+                  <circle cx="34" cy="82" r="4" fill="#b6c1d3" />
+                  <circle cx="47" cy="82" r="4" fill="#b6c1d3" />
+                  <circle cx="60" cy="82" r="4" fill="#b6c1d3" />
+                  <rect
+                    x="78"
+                    y="76"
+                    width="156"
+                    height="12"
+                    rx="6"
+                    fill="#e8eef7"
+                  />
+                  <rect
+                    x="18"
+                    y="98"
+                    width="234"
+                    height="1"
+                    rx="0"
+                    fill="#e8eef7"
+                  />
+                  <rect
+                    x="34"
+                    y="116"
+                    width="118"
+                    height="12"
+                    rx="6"
+                    fill="#121a2b"
+                  />
+                  <rect
+                    x="34"
+                    y="138"
+                    width="170"
+                    height="7"
+                    rx="3.5"
+                    fill="#b6c1d3"
+                  />
+                  <rect
+                    x="34"
+                    y="153"
+                    width="140"
+                    height="7"
+                    rx="3.5"
+                    fill="#b6c1d3"
+                  />
+                  <rect
+                    x="34"
+                    y="176"
+                    width="202"
+                    height="86"
+                    rx="8"
+                    fill="#bdd3f8"
+                  />
+                  <path
+                    d="M48 244L88 214L116 230L158 192L190 214L222 200"
+                    fill="none"
+                    stroke="#3171e2"
+                    stroke-width="5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                  <rect
+                    x="34"
+                    y="278"
+                    width="18"
+                    height="18"
+                    rx="5"
+                    fill="#e8eef7"
+                  />
+                  <rect
+                    x="62"
+                    y="280"
+                    width="112"
+                    height="6"
+                    rx="3"
+                    fill="#56627a"
+                  />
+                  <rect
+                    x="62"
+                    y="290"
+                    width="76"
+                    height="5"
+                    rx="2.5"
+                    fill="#b6c1d3"
+                  />
+                  <rect
+                    x="34"
+                    y="306"
+                    width="18"
+                    height="18"
+                    rx="5"
+                    fill="#e8eef7"
+                  />
+                  <rect
+                    x="62"
+                    y="308"
+                    width="112"
+                    height="6"
+                    rx="3"
+                    fill="#56627a"
+                  />
+                  <rect
+                    x="62"
+                    y="318"
+                    width="76"
+                    height="5"
+                    rx="2.5"
+                    fill="#b6c1d3"
+                  />
+                  <rect
+                    x="34"
+                    y="342"
+                    width="202"
+                    height="34"
+                    rx="8"
+                    fill="#3171e2"
+                  />
+                  <rect
+                    x="104"
+                    y="356"
+                    width="62"
+                    height="6"
+                    rx="3"
+                    fill="#fcfdff"
+                  />
+                  <circle
+                    cx="172"
+                    cy="362"
+                    r="18"
+                    fill="#3171e2"
+                    opacity=".25"
+                  />
+                  <path
+                    d="M172 362l0 34l9 -8l7 15l8 -4l-7 -14l12 -1z"
+                    fill="#121a2b"
+                    stroke="#fcfdff"
+                    stroke-width="2.5"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+              <p class="px"><code>8 px radius</code><br />Ekran kayıtları</p>
+            </div>
+            <div>
+              <div class="box" style="border-radius: 12px">
+                <svg
+                  viewBox="0 0 270 480"
+                  preserveAspectRatio="xMidYMid slice"
+                  aria-hidden="true"
+                >
+                  <defs>
+                    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0" stop-color="#1d54b4" />
+                      <stop offset=".55" stop-color="#3171e2" />
+                      <stop offset="1" stop-color="#bdd3f8" />
+                    </linearGradient>
+                  </defs>
+                  <rect
+                    x="0"
+                    y="0"
+                    width="270"
+                    height="480"
+                    rx="0"
+                    fill="url(#sky)"
+                  />
+                  <circle cx="188" cy="128" r="34" fill="#fcfdff" />
+                  <circle
+                    cx="188"
+                    cy="128"
+                    r="52"
+                    fill="#fcfdff"
+                    opacity=".18"
+                  />
+                  <rect
+                    x="34"
+                    y="92"
+                    width="70"
+                    height="12"
+                    rx="6"
+                    fill="#fcfdff"
+                    opacity=".55"
+                  />
+                  <rect
+                    x="60"
+                    y="108"
+                    width="64"
+                    height="10"
+                    rx="5"
+                    fill="#fcfdff"
+                    opacity=".35"
+                  />
+                  <path
+                    d="M0 285L62 205L104 250L170 165L270 280V330H0Z"
+                    fill="#56627a"
+                  />
+                  <path
+                    d="M170 165L196 195L181 191L170 205L157 192L144 198Z"
+                    fill="#f7f9fc"
+                  />
+                  <path
+                    d="M0 300L80 240L150 300L215 255L270 292V340H0Z"
+                    fill="#35425c"
+                  />
+                  <rect
+                    x="0"
+                    y="328"
+                    width="270"
+                    height="152"
+                    rx="0"
+                    fill="#1d54b4"
+                  />
+                  <rect
+                    x="150"
+                    y="350"
+                    width="76"
+                    height="4"
+                    rx="2"
+                    fill="#bdd3f8"
+                    opacity=".6"
+                  />
+                  <rect
+                    x="128"
+                    y="366"
+                    width="112"
+                    height="4"
+                    rx="2"
+                    fill="#bdd3f8"
+                    opacity=".6"
+                  />
+                  <rect
+                    x="164"
+                    y="388"
+                    width="50"
+                    height="4"
+                    rx="2"
+                    fill="#bdd3f8"
+                    opacity=".6"
+                  />
+                  <rect
+                    x="40"
+                    y="412"
+                    width="58"
+                    height="4"
+                    rx="2"
+                    fill="#bdd3f8"
+                    opacity=".6"
+                  />
+                  <rect
+                    x="176"
+                    y="436"
+                    width="60"
+                    height="4"
+                    rx="2"
+                    fill="#bdd3f8"
+                    opacity=".6"
+                  />
+                  <path d="M0 410Q60 385 112 430T160 480H0Z" fill="#121a2b" />
+                </svg>
+              </div>
+              <p class="px"><code>12 px radius</code><br />Fotoğraflar</p>
+            </div>
+            <div>
+              <div class="box" style="border-radius: 12px">
+                <b>shadows.media</b>
+              </div>
+              <p class="px"><code>40 px gölge</code><br />Tüm kartlar</p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="yerlesim">
+        <div class="fit">
+          <h2>Yerleşim</h2>
+          <div class="layout">
+            <svg
+              class="map"
+              viewBox="0 0 1080 1920"
+              role="img"
+              aria-label="Güvenli alan, görsel alanı ve altyazı alanı"
+            >
+              <rect width="1080" height="1920" style="fill: var(--steel)" />
+              <path
+                d="M70 250H1025V860H887V1500H70Z"
+                style="fill: var(--blue-soft)"
+              />
+              <rect
+                x="76"
+                y="256"
+                width="943"
+                height="1023"
+                fill="none"
+                stroke-width="10"
+                stroke-dasharray="30 20"
+                style="stroke: var(--navy)"
+              />
+              <rect
+                x="193"
+                y="1293"
+                width="694"
+                height="190"
+                rx="14"
+                style="fill: var(--blue)"
+              />
+              <text
+                x="540"
+                y="1405"
+                text-anchor="middle"
+                font-size="58"
+                font-weight="700"
+                style="fill: var(--snow)"
+              >
+                altyazı
+              </text>
+              <circle cx="150" cy="1400" r="42" style="fill: var(--ink)" />
+              <text
+                x="150"
+                y="1416"
+                text-anchor="middle"
+                font-size="46"
+                font-weight="700"
+                style="fill: var(--snow)"
+              >
+                1
+              </text>
+              <circle cx="150" cy="335" r="42" style="fill: var(--ink)" />
+              <text
+                x="150"
+                y="351"
+                text-anchor="middle"
+                font-size="46"
+                font-weight="700"
+                style="fill: var(--snow)"
+              >
+                2
+              </text>
+              <circle cx="260" cy="1388" r="42" style="fill: var(--snow)" />
+              <text
+                x="260"
+                y="1404"
+                text-anchor="middle"
+                font-size="46"
+                font-weight="700"
+                style="fill: var(--ink)"
+              >
+                3
+              </text>
+              <circle cx="150" cy="130" r="42" style="fill: var(--ink)" />
+              <text
+                x="150"
+                y="146"
+                text-anchor="middle"
+                font-size="46"
+                font-weight="700"
+                style="fill: var(--snow)"
+              >
+                4
+              </text>
+              <text
+                x="540"
+                y="145"
+                text-anchor="middle"
+                font-size="50"
+                font-weight="700"
+                style="fill: var(--ink)"
+              >
+                boş bırak
+              </text>
+              <text
+                x="540"
+                y="1725"
+                text-anchor="middle"
+                font-size="50"
+                font-weight="700"
+                style="fill: var(--ink)"
+              >
+                boş bırak
+              </text>
+            </svg>
+            <div class="zones">
+              <div class="zone">
+                <h3><i class="z1">1</i>Güvenli alan</h3>
+                <p>Yazılar ve yüzler burada kalır.</p>
+                <dl>
+                  <div>
+                    <dt>Üstten boşluk</dt>
+                    <dd>250 px</dd>
+                  </div>
+                  <div>
+                    <dt>Alttan boşluk</dt>
+                    <dd>420 px</dd>
+                  </div>
+                  <div>
+                    <dt>Soldan boşluk</dt>
+                    <dd>70 px</dd>
+                  </div>
+                  <div>
+                    <dt>Sağdan boşluk</dt>
+                    <dd>üstte 55 · altta 193 px</dd>
+                  </div>
+                </dl>
+              </div>
+              <div class="zone">
+                <h3><i class="z2">2</i>Görsel alanı</h3>
+                <p>Fotoğraf ve kartlar bu kesik çizginin içini doldurur.</p>
+                <dl>
+                  <div>
+                    <dt>Alan</dt>
+                    <dd>955 × 1035 px</dd>
+                  </div>
+                  <div>
+                    <dt>Tek foto (4:5)</dt>
+                    <dd>834 × 1035 px</dd>
+                  </div>
+                  <div>
+                    <dt>Dörtlü dizilimde her biri</dt>
+                    <dd>409 × 507,5 px</dd>
+                  </div>
+                </dl>
+              </div>
+              <div class="zone">
+                <h3><i class="z3">3</i>Altyazı alanı</h3>
+                <p>Altyazı görsellerin altında durur.</p>
+                <dl>
+                  <div>
+                    <dt>En fazla genişlik</dt>
+                    <dd>694 px</dd>
+                  </div>
+                  <div>
+                    <dt>Hizalama çizgisi</dt>
+                    <dd>üstten 1440 px</dd>
+                  </div>
+                </dl>
+              </div>
+              <div class="zone">
+                <h3><i class="z0">4</i>Boş bırakılacak kenarlar</h3>
+                <p>Uygulamanın düğme ve yazıları buraları kapatabilir.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <div id="toast">Kopyalandı</div>
+    <script>
+      const toast = (t) => {
+        const e = document.getElementById('toast')
+        e.textContent = t
+        e.style.opacity = 1
+        setTimeout(() => (e.style.opacity = 0), 1400)
+      }
+      const copy = (s) =>
+        navigator.clipboard.writeText(s).then(
+          () => toast('Kopyalandı'),
+          () => toast('Kopyalanamadı')
+        )
+      document
+        .querySelectorAll('.swatch')
+        .forEach((b) => (b.onclick = () => copy(b.dataset.hex)))
+      /* zemin varyasyonları: dalga, seyrek nokta, sık nokta */
+      /* [x, y, uzun yarıçap, kısa yarıçap, güç]; x,y kanvasa oranlı */
+      const blobs = [
+        [0, 0.04, 520, 170, 1],
+        [0.02, 0.35, 430, 130, 1],
+        [0.3, 0.22, 420, 100, 0.65],
+        [0.46, 0.31, 360, 100, 0.85],
+        [0.76, 0.6, 330, 130, 0.75],
+        [1.02, 0.68, 330, 110, 0.95],
+        [0.14, 0.82, 440, 95, 0.95],
+        [0.92, 0.97, 380, 130, 0.7]
+      ]
+      const wave = (x, y) => {
+        const c = Math.cos(-0.96),
+          n = Math.sin(-0.96)
+        return Math.min(
+          1,
+          blobs.reduce((v, [bx, by, a, b, w]) => {
+            const dx = x - bx * 1080,
+              dy = y - by * 1920,
+              u = dx * c + dy * n,
+              t = dy * c - dx * n
+            return v + w * Math.exp(-((u / a) ** 2 + (t / b) ** 2))
+          }, 0.08)
+        )
+      }
+      document.querySelectorAll('canvas.bg').forEach((cv) => {
+        cv.width = 1080
+        cv.height = 1920
+        const g = cv.getContext('2d'),
+          { bg, mode } = cv.dataset,
+          css = getComputedStyle(document.documentElement),
+          v = (n) => css.getPropertyValue(n).trim()
+        g.fillStyle = v(mode === 'dark' ? '--ink' : '--frost')
+        g.fillRect(0, 0, 1080, 1920)
+        g.fillStyle = v(
+          mode !== 'dark' ? '--steel' : bg === 'wave' ? '--navy' : '--slate'
+        )
+        const dot = (x, y, r) => {
+          g.beginPath()
+          g.arc(x, y, r, 0, 7)
+          g.fill()
+        }
+        if (bg === 'grid') {
+          for (let y = 39; y < 1920; y += 78)
+            for (let x = 33; x < 1080; x += 78) dot(x, y, 3.2)
+        } else if (bg === 'fine') {
+          for (let r = 0, y = 6; y < 1920; r++, y += 11)
+            for (let x = 6 + (r % 2) * 11; x < 1080; x += 22) dot(x, y, 2.2)
+        } else {
+          for (let r = 0, y = 0; y < 1930; r++, y += 10.4)
+            for (let x = (r % 2) * 6; x < 1090; x += 12)
+              dot(x, y, 0.7 + 6.3 * wave(x, y) ** 1.25)
+        }
+      })
+      /* vurgu: dört stil aynı animasyonla, sağdan sola */
+      const marks = [
+        ...document.querySelectorAll(
+          '#vurgu .band,#vurgu .band-full,#vurgu .underline,#vurgu .ellipse path'
+        )
+      ]
+      marks.forEach((e) => {
+        if (!e.matches('path')) {
+          e.style.backgroundRepeat = 'no-repeat'
+          if (!e.matches('.underline')) e.style.backgroundPosition = '100% 0'
+        }
+      })
+      const mark = () =>
+        marks.forEach((e, i) => {
+          e.getAnimations().forEach((a) => a.cancel())
+          const k = e.matches('path')
+            ? [
+                { strokeDashoffset: 1, opacity: 0 },
+                { opacity: 1, offset: 0.02 },
+                { strokeDashoffset: 0, opacity: 1 }
+              ]
+            : e.matches('.underline')
+              ? [
+                  { backgroundSize: '0% .12em' },
+                  { backgroundSize: '100% .12em' }
+                ]
+              : [{ backgroundSize: '0% 100%' }, { backgroundSize: '100% 100%' }]
+          e.animate(k, {
+            duration: 1200,
+            delay: 300 + i * 900,
+            easing: 'cubic-bezier(0.65,0,0.35,1)',
+            fill: 'backwards'
+          })
+        })
+      document.getElementById('replay').onclick = mark
+      new IntersectionObserver(
+        ([x]) => {
+          if (x.isIntersecting) mark()
+        },
+        { threshold: 0.6 }
+      ).observe(document.getElementById('vurgu'))
+      /* her bölümü ekrana sığdır */
+      const fit = () =>
+        document.querySelectorAll('.fit').forEach((f) => {
+          if (innerWidth < 900) {
+            f.style.scale = ''
+            return
+          }
+          const box = f.parentElement
+          const k = Math.min(box.clientWidth / 1600, box.clientHeight / 900)
+          f.style.scale = k
+          document.querySelector('header').style.paddingInline =
+            (box.clientWidth - 1600 * k) / 2 + 72 * k + 'px'
+        })
+      addEventListener('resize', fit)
+      document.fonts.ready.then(fit)
+      const ro = new ResizeObserver(fit)
+      document.querySelectorAll('.fit').forEach((f) => ro.observe(f))
+    </script>
+  </body>
+</html>

@@ -1,0 +1,3114 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Motion</title>
+    <style>
+      @font-face {
+        font-family: 'Montserrat';
+        font-weight: 500 700;
+        font-style: normal;
+        font-display: block;
+        src: url(fonts/Montserrat-500-700-normal-latin-ext.woff2)
+          format('woff2');
+        unicode-range:
+          U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
+          U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
+          U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+      }
+      @font-face {
+        font-family: 'Montserrat';
+        font-weight: 500 700;
+        font-style: normal;
+        font-display: block;
+        src: url(fonts/Montserrat-500-700-normal-latin.woff2) format('woff2');
+        unicode-range:
+          U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+          U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+          U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      @font-face {
+        font-family: 'Playfair Display';
+        font-weight: 600 700;
+        font-style: italic;
+        font-display: block;
+        src: url(fonts/PlayfairDisplay-600-700-italic-latin-ext.woff2)
+          format('woff2');
+        unicode-range:
+          U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
+          U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
+          U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+      }
+      @font-face {
+        font-family: 'Playfair Display';
+        font-weight: 600 700;
+        font-style: italic;
+        font-display: block;
+        src: url(fonts/PlayfairDisplay-600-700-italic-latin.woff2)
+          format('woff2');
+        unicode-range:
+          U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+          U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+          U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      @font-face {
+        font-family: 'Playfair Display';
+        font-weight: 700;
+        font-style: normal;
+        font-display: block;
+        src: url(fonts/PlayfairDisplay-700-normal-latin-ext.woff2)
+          format('woff2');
+        unicode-range:
+          U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
+          U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
+          U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+      }
+      @font-face {
+        font-family: 'Playfair Display';
+        font-weight: 700;
+        font-style: normal;
+        font-display: block;
+        src: url(fonts/PlayfairDisplay-700-normal-latin.woff2) format('woff2');
+        unicode-range:
+          U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+          U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+          U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      :root {
+        --frost: #f7f9fc;
+        --mist: #e8eef7;
+        --steel: #b6c1d3;
+        --slate: #56627a;
+        --ink: #121a2b;
+        --blue: #3171e2;
+        --blue-deep: #1d54b4;
+        --snow: #fcfdff;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        background: var(--frost);
+        color: var(--ink);
+        font:
+          500 16px/1.5 Montserrat,
+          system-ui,
+          sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      html {
+        scroll-snap-type: y mandatory;
+      }
+      section {
+        min-height: 100vh;
+        min-height: 100svh;
+        scroll-snap-align: start;
+        scroll-snap-stop: always;
+      }
+      .fit {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 32px;
+        padding: 32px 20px;
+      }
+      small {
+        display: block;
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--blue-deep);
+        margin-bottom: 14px;
+      }
+      h2 {
+        font-size: 52px;
+        line-height: 1.1;
+        letter-spacing: -0.045em;
+      }
+      .info {
+        align-self: stretch;
+      }
+      .info p {
+        color: var(--slate);
+        font-size: 18px;
+        margin: 16px 0 32px;
+      }
+      .play {
+        background: var(--ink);
+        color: var(--snow);
+        border: 0;
+        border-radius: 12px;
+        padding: 14px 24px;
+        font:
+          700 14px Montserrat,
+          sans-serif;
+        cursor: pointer;
+      }
+      .play:hover {
+        background: var(--blue-deep);
+      }
+      .stage {
+        display: grid;
+        place-items: center;
+        position: relative;
+        width: min(100%, 425px);
+        aspect-ratio: 9/16;
+        flex: none;
+        overflow: hidden;
+        background: radial-gradient(
+            circle,
+            var(--steel) 1.4px,
+            transparent 2.1px
+          )
+          50% 50%/30.7px 30.7px var(--frost);
+        border: 1px solid var(--steel);
+        border-radius: 12px;
+        box-shadow: -14px 18px 40px -10px rgba(18, 26, 43, 0.14);
+        font: inherit;
+        color: inherit;
+        cursor: pointer;
+      }
+      :focus-visible {
+        outline: 2px solid var(--blue);
+        outline-offset: 3px;
+      }
+      .stage {
+        container-type: inline-size;
+      }
+      .cap {
+        position: absolute;
+        left: 50%;
+        top: 72.3%;
+        translate: -50% -50%;
+        width: 64.3%;
+        font-weight: 700;
+        font-size: 5.93cqw;
+        line-height: 1;
+        letter-spacing: -0.035em;
+        text-align: center;
+      }
+      .big {
+        font-size: 7.78cqw;
+      }
+      .band {
+        display: inline-block;
+        padding: 0 0.12em;
+        background: linear-gradient(
+            transparent 44%,
+            #bdd3f8 44%,
+            #bdd3f8 94%,
+            transparent 94%
+          )
+          100% 0/100% 100% no-repeat;
+      }
+      .line {
+        display: block;
+        white-space: nowrap;
+      }
+      .w {
+        display: inline-block;
+      }
+      .serif {
+        font-family: 'Playfair Display', Georgia, serif;
+        font-style: italic;
+        letter-spacing: -0.01em;
+      }
+      /* görsel: 4:5, 694 × 868, 1080 × 1920 kanvasın ortasında; güvenli alanın içinde */
+      .photo {
+        position: absolute;
+        left: 17.87%;
+        top: 27.41%;
+        width: 64.26%;
+        aspect-ratio: 4/5;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: -14px 18px 40px -10px rgba(18, 26, 43, 0.14);
+      }
+      .photo svg {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+      .curve {
+        display: block;
+        width: 200px;
+        height: 200px;
+        margin: 32px 0 12px;
+        fill: none;
+        stroke-linecap: round;
+      }
+      .axis {
+        stroke: var(--steel);
+        stroke-width: 2;
+      }
+      .line-curve {
+        stroke: var(--blue);
+        stroke-width: 5;
+      }
+      code {
+        font:
+          13px ui-monospace,
+          Menlo,
+          monospace;
+        color: var(--slate);
+      }
+      @media (min-width: 900px) {
+        section {
+          height: 100vh;
+          height: 100svh;
+          min-height: 0;
+          position: relative;
+          overflow: hidden;
+        }
+        .fit {
+          position: absolute;
+          left: 50%;
+          top: 50%;
+          translate: -50% -50%;
+          width: 1600px;
+          height: 900px;
+          padding: 72px;
+          justify-content: center;
+        }
+        .info {
+          position: absolute;
+          left: 72px;
+          top: 72px;
+          width: 480px;
+        }
+        .stage {
+          width: 425px;
+          height: 756px;
+        }
+      }
+      .trio {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 24px;
+        justify-content: center;
+        width: 100%;
+      }
+      .trio figure {
+        width: min(100%, 333px);
+      }
+      .trio .stage {
+        width: 100%;
+        height: auto;
+        background-size: 24px 24px;
+      }
+      .trio figcaption {
+        margin-top: 14px;
+        font-size: 16px;
+        font-weight: 700;
+        text-align: center;
+      }
+      @media (min-width: 900px) {
+        .trio {
+          position: absolute;
+          right: 72px;
+          top: 50%;
+          translate: 0 -50%;
+          width: 1047px;
+          flex-wrap: nowrap;
+        }
+        .trio figure {
+          width: 333px;
+        }
+        section[id^='img-'] .info {
+          width: 360px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section id="blur">
+        <div class="fit">
+          <div class="info">
+            <small>01</small>
+            <h2>Word by word blur</h2>
+            <p>600 ms · bulanıktan nete</p>
+            <button class="play">Tekrar oynat</button>
+          </div>
+          <button
+            class="stage"
+            data-fx="blur"
+            aria-label="Word by word blur efektini oynat"
+          >
+            <div class="cap">
+              <span class="line"><span class="w">tutarlı</span></span
+              ><span class="line big"
+                ><span class="w serif"
+                  ><span class="band">görseller</span></span
+                ></span
+              >
+            </div>
+          </button>
+        </div>
+      </section>
+      <section id="up">
+        <div class="fit">
+          <div class="info">
+            <small>02</small>
+            <h2>Slide up</h2>
+            <p>700 ms · alttan 24 px</p>
+            <button class="play">Tekrar oynat</button>
+          </div>
+          <button
+            class="stage"
+            data-fx="up"
+            aria-label="Slide up efektini oynat"
+          >
+            <div class="cap">
+              <span class="line"><span class="w">tutarlı</span></span
+              ><span class="line big"
+                ><span class="w serif"
+                  ><span class="band">görseller</span></span
+                ></span
+              >
+            </div>
+          </button>
+        </div>
+      </section>
+      <section id="right">
+        <div class="fit">
+          <div class="info">
+            <small>03</small>
+            <h2>Slide from right</h2>
+            <p>750 ms · sağdan 80 px</p>
+            <button class="play">Tekrar oynat</button>
+          </div>
+          <button
+            class="stage"
+            data-fx="right"
+            aria-label="Slide from right efektini oynat"
+          >
+            <div class="cap">
+              <span class="line"><span class="w">tutarlı</span></span
+              ><span class="line big"
+                ><span class="w serif"
+                  ><span class="band">görseller</span></span
+                ></span
+              >
+            </div>
+          </button>
+        </div>
+      </section>
+      <section id="left">
+        <div class="fit">
+          <div class="info">
+            <small>04</small>
+            <h2>Slide from left</h2>
+            <p>750 ms · soldan 80 px</p>
+            <button class="play">Tekrar oynat</button>
+          </div>
+          <button
+            class="stage"
+            data-fx="left"
+            aria-label="Slide from left efektini oynat"
+          >
+            <div class="cap">
+              <span class="line"><span class="w">tutarlı</span></span
+              ><span class="line big"
+                ><span class="w serif"
+                  ><span class="band">görseller</span></span
+                ></span
+              >
+            </div>
+          </button>
+        </div>
+      </section>
+      <section id="down">
+        <div class="fit">
+          <div class="info">
+            <small>05</small>
+            <h2>Slide down</h2>
+            <p>700 ms · üstten 24 px</p>
+            <button class="play">Tekrar oynat</button>
+          </div>
+          <button
+            class="stage"
+            data-fx="down"
+            aria-label="Slide down efektini oynat"
+          >
+            <div class="cap">
+              <span class="line"><span class="w">tutarlı</span></span
+              ><span class="line big"
+                ><span class="w serif"
+                  ><span class="band">görseller</span></span
+                ></span
+              >
+            </div>
+          </button>
+        </div>
+      </section>
+      <section id="reveal">
+        <div class="fit">
+          <div class="info">
+            <small>06</small>
+            <h2>Reveal</h2>
+            <p>900 ms · soldan sağa</p>
+            <button class="play">Tekrar oynat</button>
+          </div>
+          <button
+            class="stage"
+            data-fx="reveal"
+            aria-label="Reveal efektini oynat"
+          >
+            <div class="cap">
+              <span class="line"><span class="w">tutarlı</span></span
+              ><span class="line big"
+                ><span class="w serif"
+                  ><span class="band">görseller</span></span
+                ></span
+              >
+            </div>
+          </button>
+        </div>
+      </section>
+      <section id="img-ease-out">
+        <div class="fit">
+          <div class="info">
+            <small>07 · Image entrance</small>
+            <h2>Ease-out</h2>
+            <p>Hızlı başlar, yavaş biter.</p>
+            <button class="play">Tekrar oynat</button
+            ><svg
+              class="curve"
+              viewBox="-6 -6 212 212"
+              role="img"
+              aria-label="Ease-out eğrisi"
+            >
+              <path class="axis" d="M0 0V200H200" />
+              <path class="line-curve" d="M0 200C32 0 60 0 200 0" /></svg
+            ><code>cubic-bezier(0.16, 1, 0.3, 1) · 1200 ms</code>
+          </div>
+          <div class="trio">
+            <figure>
+              <button
+                class="stage"
+                data-from="right"
+                data-ease="cubic-bezier(0.16, 1, 0.3, 1)"
+                aria-label="Ease-out ile görsel girişini oynat: From right"
+              >
+                <span class="photo"
+                  ><svg
+                    viewBox="0 40 270 337.5"
+                    preserveAspectRatio="xMidYMid slice"
+                    aria-hidden="true"
+                  >
+                    <defs>
+                      <linearGradient
+                        id="sky-right-ease-out"
+                        x1="0"
+                        y1="0"
+                        x2="0"
+                        y2="1"
+                      >
+                        <stop offset="0" stop-color="#1d54b4" />
+                        <stop offset=".55" stop-color="#3171e2" />
+                        <stop offset="1" stop-color="#bdd3f8" />
+                      </linearGradient>
+                    </defs>
+                    <rect
+                      x="0"
+                      y="0"
+                      width="270"
+                      height="480"
+                      rx="0"
+                      fill="url(#sky-right-ease-out)"
+                    />
+                    <circle cx="188" cy="128" r="34" fill="#fcfdff" />
+                    <circle
+                      cx="188"
+                      cy="128"
+                      r="52"
+                      fill="#fcfdff"
+                      opacity=".18"
+                    />
+                    <rect
+                      x="34"
+                      y="92"
+                      width="70"
+                      height="12"
+                      rx="6"
+                      fill="#fcfdff"
+                      opacity=".55"
+                    />
+                    <rect
+                      x="60"
+                      y="108"
+                      width="64"
+                      height="10"
+                      rx="5"
+                      fill="#fcfdff"
+                      opacity=".35"
+                    />
+                    <path
+                      d="M0 285L62 205L104 250L170 165L270 280V330H0Z"
+                      fill="#56627a"
+                    />
+                    <path
+                      d="M170 165L196 195L181 191L170 205L157 192L144 198Z"
+                      fill="#f7f9fc"
+                    />
+                    <path
+                      d="M0 300L80 240L150 300L215 255L270 292V340H0Z"
+                      fill="#35425c"
+                    />
+                    <rect
+                      x="0"
+                      y="328"
+                      width="270"
+                      height="152"
+                      rx="0"
+                      fill="#1d54b4"
+                    />
+                    <rect
+                      x="150"
+                      y="350"
+                      width="76"
+                      height="4"
+                      rx="2"
+                      fill="#bdd3f8"
+                      opacity=".6"
+                    />
+                    <rect
+                      x="128"
+                      y="366"
+                      width="112"
+                      height="4"
+                      rx="2"
+                      fill="#bdd3f8"
+                      opacity=".6"
+                    />
+                    <rect
+                      x="164"
+                      y="388"
+                      width="50"
+                      height="4"
+                      rx="2"
+                      fill="#bdd3f8"
+                      opacity=".6"
+                    />
+                    <rect
+                      x="40"
+                      y="412"
+                      width="58"
+                      height="4"
+                      rx="2"
+                      fill="#bdd3f8"
+                      opacity=".6"
+                    />
+                    <rect
+                      x="176"
+                      y="436"
+                      width="60"
+                      height="4"
+                      rx="2"
+                      fill="#bdd3f8"
+                      opacity=".6"
+                    />
+                    <path
+                      d="M0 410Q60 385 112 430T160 480H0Z"
+                      fill="#121a2b"
+                    /></svg
+                ></span>
+              </button>
+              <figcaption>From right</figcaption>
+            </figure>
+            <figure>
+              <button
+                class="stage"
+                data-from="left"
+                data-ease="cubic-bezier(0.16, 1, 0.3, 1)"
+                aria-label="Ease-out ile görsel girişini oynat: From left"
+              >
+                <span class="photo"
+                  ><svg
+                    viewBox="0 40 270 337.5"
+                    preserveAspectRatio="xMidYMid slice"
+                    aria-hidden="true"
+                  >
+                    <defs>
+                      <linearGradient
+                        id="sky-left-ease-out"
+                        x1="0"
+                        y1="0"
+                        x2="0"
+                        y2="1"
+                      >
+                        <stop offset="0" stop-color="#1d54b4" />
+                        <stop offset=".55" stop-color="#3171e2" />
+                        <stop offset="1" stop-color="#bdd3f8" />
+                      </linearGradient>
+                    </defs>
+                    <rect
+                      x="0"
+                      y="0"
+                      width="270"
+                      height="480"
+                      rx="0"
+                      fill="url(#sky-left-ease-out)"
+                    />
+                    <circle cx="188" cy="128" r="34" fill="#fcfdff" />
+                    <circle
+                      cx="188"
+                      cy="128"
+                      r="52"
+                      fill="#fcfdff"
+                      opacity=".18"
+                    />
+                    <rect
+                      x="34"
+                      y="92"
+                      width="70"
+                      height="12"
+                      rx="6"
+                      fill="#fcfdff"
+                      opacity=".55"
+                    />
+                    <rect
+                      x="60"
+                      y="108"
+                      width="64"
+                      height="10"
+                      rx="5"
+                      fill="#fcfdff"
+                      opacity=".35"
+                    />
+                    <path
+                      d="M0 285L62 205L104 250L170 165L270 280V330H0Z"
+                      fill="#56627a"
+                    />
+                    <path
+                      d="M170 165L196 195L181 191L170 205L157 192L144 198Z"
+                      fill="#f7f9fc"
+                    />
+                    <path
+                      d="M0 300L80 240L150 300L215 255L270 292V340H0Z"
+                      fill="#35425c"
+                    />
+                    <rect
+                      x="0"
+                      y="328"
+                      width="270"
+                      height="152"
+                      rx="0"
+                      fill="#1d54b4"
+                    />
+                    <rect
+                      x="150"
+                      y="350"
+                      width="76"
+                      height="4"
+                      rx="2"
+                      fill="#bdd3f8"
+                      opacity=".6"
+                    />
+                    <rect
+                      x="128"
+                      y="366"
+                      width="112"
+                      height="4"
+                      rx="2"
+                      fill="#bdd3f8"
+                      opacity=".6"
+                    />
+                    <rect
+                      x="164"
+                      y="388"
+                      width="50"
+                      height="4"
+                      rx="2"
+                      fill="#bdd3f8"
+                      opacity=".6"
+                    />
+                    <rect
+                      x="40"
+                      y="412"
+                      width="58"
+                      height="4"
+                      rx="2"
+                      fill="#bdd3f8"
+                      opacity=".6"
+                    />
+                    <rect
+                      x="176"
+                      y="436"
+                      width="60"
+                      height="4"
+                      rx="2"
+                      fill="#bdd3f8"
+                      opacity=".6"
+                    />
+                    <path
+                      d="M0 410Q60 385 112 430T160 480H0Z"
+                      fill="#121a2b"
+                    /></svg
+                ></span>
+              </button>
+              <figcaption>From left</figcaption>
+            </figure>
+            <figure>
+              <button
+                class="stage"
+                data-from="up"
+                data-ease="cubic-bezier(0.16, 1, 0.3, 1)"
+                aria-label="Ease-out ile görsel girişini oynat: From bottom"
+              >
+                <span class="photo"
+                  ><svg
+                    viewBox="0 40 270 337.5"
+                    preserveAspectRatio="xMidYMid slice"
+                    aria-hidden="true"
+                  >
+                    <defs>
+                      <linearGradient
+                        id="sky-up-ease-out"
+                        x1="0"
+                        y1="0"
+                        x2="0"
+                        y2="1"
+                      >
+                        <stop offset="0" stop-color="#1d54b4" />
+                        <stop offset=".55" stop-color="#3171e2" />
+                        <stop offset="1" stop-color="#bdd3f8" />
+                      </linearGradient>
+                    </defs>
+                    <rect
+                      x="0"
+                      y="0"
+                      width="270"
+                      height="480"
+                      rx="0"
+                      fill="url(#sky-up-ease-out)"
+                    />
+                    <circle cx="188" cy="128" r="34" fill="#fcfdff" />
+                    <circle
+                      cx="188"
+                      cy="128"
+                      r="52"
+                      fill="#fcfdff"
+                      opacity=".18"
+                    />
+                    <rect
+                      x="34"
+                      y="92"
+                      width="70"
+                      height="12"
+                      rx="6"
+                      fill="#fcfdff"
+                      opacity=".55"
+                    />
+                    <rect
+                      x="60"
+                      y="108"
+                      width="64"
+                      height="10"
+                      rx="5"
+                      fill="#fcfdff"
+                      opacity=".35"
+                    />
+                    <path
+                      d="M0 285L62 205L104 250L170 165L270 280V330H0Z"
+                      fill="#56627a"
+                    />
+                    <path
+                      d="M170 165L196 195L181 191L170 205L157 192L144 198Z"
+                      fill="#f7f9fc"
+                    />
+                    <path
+                      d="M0 300L80 240L150 300L215 255L270 292V340H0Z"
+                      fill="#35425c"
+                    />
+                    <rect
+                      x="0"
+                      y="328"
+                      width="270"
+                      height="152"
+                      rx="0"
+                      fill="#1d54b4"
+                    />
+                    <rect
+                      x="150"
+                      y="350"
+                      width="76"
+                      height="4"
+                      rx="2"
+                      fill="#bdd3f8"
+                      opacity=".6"
+                    />
+                    <rect
+                      x="128"
+                      y="366"
+                      width="112"
+                      height="4"
+                      rx="2"
+                      fill="#bdd3f8"
+                      opacity=".6"
+                    />
+                    <rect
+                      x="164"
+                      y="388"
+                      width="50"
+                      height="4"
+                      rx="2"
+                      fill="#bdd3f8"
+                      opacity=".6"
+                    />
+                    <rect
+                      x="40"
+                      y="412"
+                      width="58"
+                      height="4"
+                      rx="2"
+                      fill="#bdd3f8"
+                      opacity=".6"
+                    />
+                    <rect
+                      x="176"
+                      y="436"
+                      width="60"
+                      height="4"
+                      rx="2"
+                      fill="#bdd3f8"
+                      opacity=".6"
+                    />
+                    <path
+                      d="M0 410Q60 385 112 430T160 480H0Z"
+                      fill="#121a2b"
+                    /></svg
+                ></span>
+              </button>
+              <figcaption>From bottom</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+      <section id="img-ease-in">
+        <div class="fit">
+          <div class="info">
+            <small>08 · Image entrance</small>
+            <h2>Ease-in</h2>
+            <p>Yavaş başlar, hızlı biter.</p>
+            <button class="play">Tekrar oynat</button
+            ><svg
+              class="curve"
+              viewBox="-6 -6 212 212"
+              role="img"
+              aria-label="Ease-in eğrisi"
+            >
+              <path class="axis" d="M0 0V200H200" />
+              <path class="line-curve" d="M0 200C80 200 200 0 200 0" /></svg
+            ><code>cubic-bezier(0.4, 0, 1, 1) · 1200 ms</code>
+          </div>
+          <div class="trio">
+            <figure>
+              <button
+                class="stage"
+                data-from="right"
+                data-ease="cubic-bezier(0.4, 0, 1, 1)"
+                aria-label="Ease-in ile görsel girişini oynat: From right"
+              >
+                <span class="photo"
+                  ><svg
+                    viewBox="0 40 270 337.5"
+                    preserveAspectRatio="xMidYMid slice"
+                    aria-hidden="true"
+                  >
+                    <defs>
+                      <linearGradient
+                        id="sky-right-ease-in"
+                        x1="0"
+                        y1="0"
+                        x2="0"
+                        y2="1"
+                      >
+                        <stop offset="0" stop-color="#1d54b4" />
+                        <stop offset=".55" stop-color="#3171e2" />
+                        <stop offset="1" stop-color="#bdd3f8" />
+                      </linearGradient>
+                    </defs>
+                    <rect
+                      x="0"
+                      y="0"
+                      width="270"
+                      height="480"
+                      rx="0"
+                      fill="url(#sky-right-ease-in)"
+                    />
+                    <circle cx="188" cy="128" r="34" fill="#fcfdff" />
+                    <circle
+                      cx="188"
+                      cy="128"
+                      r="52"
+                      fill="#fcfdff"
+                      opacity=".18"
+                    />
+                    <rect
+                      x="34"
+                      y="92"
+                      width="70"
+                      height="12"
+                      rx="6"
+                      fill="#fcfdff"
+                      opacity=".55"
+                    />
+                    <rect
+                      x="60"
+                      y="108"
+                      width="64"
+                      height="10"
+                      rx="5"
+                      fill="#fcfdff"
+                      opacity=".35"
+                    />
+                    <path
+                      d="M0 285L62 205L104 250L170 165L270 280V330H0Z"
+                      fill="#56627a"
+                    />
+                    <path
+                      d="M170 165L196 195L181 191L170 205L157 192L144 198Z"
+                      fill="#f7f9fc"
+                    />
+                    <path
+                      d="M0 300L80 240L150 300L215 255L270 292V340H0Z"
+                      fill="#35425c"
+                    />
+                    <rect
+                      x="0"
+                      y="328"
+                      width="270"
+                      height="152"
+                      rx="0"
+                      fill="#1d54b4"
+                    />
+                    <rect
+                      x="150"
+                      y="350"
+                      width="76"
+                      height="4"
+                      rx="2"
+                      fill="#bdd3f8"
+                      opacity=".6"
+                    />
+                    <rect
+                      x="128"
+                      y="366"
+                      width="112"
+                      height="4"
+                      rx="2"
+                      fill="#bdd3f8"
+                      opacity=".6"
+                    />
+                    <rect
+                      x="164"
+                      y="388"
+                      width="50"
+                      height="4"
+                      rx="2"
+                      fill="#bdd3f8"
+                      opacity=".6"
+                    />
+                    <rect
+                      x="40"
+                      y="412"
+                      width="58"
+                      height="4"
+                      rx="2"
+                      fill="#bdd3f8"
+                      opacity=".6"
+                    />
+                    <rect
+                      x="176"
+                      y="436"
+                      width="60"
+                      height="4"
+                      rx="2"
+                      fill="#bdd3f8"
+                      opacity=".6"
+                    />
+                    <path
+                      d="M0 410Q60 385 112 430T160 480H0Z"
+                      fill="#121a2b"
+                    /></svg
+                ></span>
+              </button>
+              <figcaption>From right</figcaption>
+            </figure>
+            <figure>
+              <button
+                class="stage"
+                data-from="left"
+                data-ease="cubic-bezier(0.4, 0, 1, 1)"
+                aria-label="Ease-in ile görsel girişini oynat: From left"
+              >
+                <span class="photo"
+                  ><svg
+                    viewBox="0 40 270 337.5"
+                    preserveAspectRatio="xMidYMid slice"
+                    aria-hidden="true"
+                  >
+                    <defs>
+                      <linearGradient
+                        id="sky-left-ease-in"
+                        x1="0"
+                        y1="0"
+                        x2="0"
+                        y2="1"
+                      >
+                        <stop offset="0" stop-color="#1d54b4" />
+                        <stop offset=".55" stop-color="#3171e2" />
+                        <stop offset="1" stop-color="#bdd3f8" />
+                      </linearGradient>
+                    </defs>
+                    <rect
+                      x="0"
+                      y="0"
+                      width="270"
+                      height="480"
+                      rx="0"
+                      fill="url(#sky-left-ease-in)"
+                    />
+                    <circle cx="188" cy="128" r="34" fill="#fcfdff" />
+                    <circle
+                      cx="188"
+                      cy="128"
+                      r="52"
+                      fill="#fcfdff"
+                      opacity=".18"
+                    />
+                    <rect
+                      x="34"
+                      y="92"
+                      width="70"
+                      height="12"
+                      rx="6"
+                      fill="#fcfdff"
+                      opacity=".55"
+                    />
+                    <rect
+                      x="60"
+                      y="108"
+                      width="64"
+                      height="10"
+                      rx="5"
+                      fill="#fcfdff"
+                      opacity=".35"
+                    />
+                    <path
+                      d="M0 285L62 205L104 250L170 165L270 280V330H0Z"
+                      fill="#56627a"
+                    />
+                    <path
+                      d="M170 165L196 195L181 191L170 205L157 192L144 198Z"
+                      fill="#f7f9fc"
+                    />
+                    <path
+                      d="M0 300L80 240L150 300L215 255L270 292V340H0Z"
+                      fill="#35425c"
+                    />
+                    <rect
+                      x="0"
+                      y="328"
+                      width="270"
+                      height="152"
+                      rx="0"
+                      fill="#1d54b4"
+                    />
+                    <rect
+                      x="150"
+                      y="350"
+                      width="76"
+                      height="4"
+                      rx="2"
+                      fill="#bdd3f8"
+                      opacity=".6"
+                    />
+                    <rect
+                      x="128"
+                      y="366"
+                      width="112"
+                      height="4"
+                      rx="2"
+                      fill="#bdd3f8"
+                      opacity=".6"
+                    />
+                    <rect
+                      x="164"
+                      y="388"
+                      width="50"
+                      height="4"
+                      rx="2"
+                      fill="#bdd3f8"
+                      opacity=".6"
+                    />
+                    <rect
+                      x="40"
+                      y="412"
+                      width="58"
+                      height="4"
+                      rx="2"
+                      fill="#bdd3f8"
+                      opacity=".6"
+                    />
+                    <rect
+                      x="176"
+                      y="436"
+                      width="60"
+                      height="4"
+                      rx="2"
+                      fill="#bdd3f8"
+                      opacity=".6"
+                    />
+                    <path
+                      d="M0 410Q60 385 112 430T160 480H0Z"
+                      fill="#121a2b"
+                    /></svg
+                ></span>
+              </button>
+              <figcaption>From left</figcaption>
+            </figure>
+            <figure>
+              <button
+                class="stage"
+                data-from="up"
+                data-ease="cubic-bezier(0.4, 0, 1, 1)"
+                aria-label="Ease-in ile görsel girişini oynat: From bottom"
+              >
+                <span class="photo"
+                  ><svg
+                    viewBox="0 40 270 337.5"
+                    preserveAspectRatio="xMidYMid slice"
+                    aria-hidden="true"
+                  >
+                    <defs>
+                      <linearGradient
+                        id="sky-up-ease-in"
+                        x1="0"
+                        y1="0"
+                        x2="0"
+                        y2="1"
+                      >
+                        <stop offset="0" stop-color="#1d54b4" />
+                        <stop offset=".55" stop-color="#3171e2" />
+                        <stop offset="1" stop-color="#bdd3f8" />
+                      </linearGradient>
+                    </defs>
+                    <rect
+                      x="0"
+                      y="0"
+                      width="270"
+                      height="480"
+                      rx="0"
+                      fill="url(#sky-up-ease-in)"
+                    />
+                    <circle cx="188" cy="128" r="34" fill="#fcfdff" />
+                    <circle
+                      cx="188"
+                      cy="128"
+                      r="52"
+                      fill="#fcfdff"
+                      opacity=".18"
+                    />
+                    <rect
+                      x="34"
+                      y="92"
+                      width="70"
+                      height="12"
+                      rx="6"
+                      fill="#fcfdff"
+                      opacity=".55"
+                    />
+                    <rect
+                      x="60"
+                      y="108"
+                      width="64"
+                      height="10"
+                      rx="5"
+                      fill="#fcfdff"
+                      opacity=".35"
+                    />
+                    <path
+                      d="M0 285L62 205L104 250L170 165L270 280V330H0Z"
+                      fill="#56627a"
+                    />
+                    <path
+                      d="M170 165L196 195L181 191L170 205L157 192L144 198Z"
+                      fill="#f7f9fc"
+                    />
+                    <path
+                      d="M0 300L80 240L150 300L215 255L270 292V340H0Z"
+                      fill="#35425c"
+                    />
+                    <rect
+                      x="0"
+                      y="328"
+                      width="270"
+                      height="152"
+                      rx="0"
+                      fill="#1d54b4"
+                    />
+                    <rect
+                      x="150"
+                      y="350"
+                      width="76"
+                      height="4"
+                      rx="2"
+                      fill="#bdd3f8"
+                      opacity=".6"
+                    />
+                    <rect
+                      x="128"
+                      y="366"
+                      width="112"
+                      height="4"
+                      rx="2"
+                      fill="#bdd3f8"
+                      opacity=".6"
+                    />
+                    <rect
+                      x="164"
+                      y="388"
+                      width="50"
+                      height="4"
+                      rx="2"
+                      fill="#bdd3f8"
+                      opacity=".6"
+                    />
+                    <rect
+                      x="40"
+                      y="412"
+                      width="58"
+                      height="4"
+                      rx="2"
+                      fill="#bdd3f8"
+                      opacity=".6"
+                    />
+                    <rect
+                      x="176"
+                      y="436"
+                      width="60"
+                      height="4"
+                      rx="2"
+                      fill="#bdd3f8"
+                      opacity=".6"
+                    />
+                    <path
+                      d="M0 410Q60 385 112 430T160 480H0Z"
+                      fill="#121a2b"
+                    /></svg
+                ></span>
+              </button>
+              <figcaption>From bottom</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+      <section id="img-ease-in-out">
+        <div class="fit">
+          <div class="info">
+            <small>09 · Image entrance</small>
+            <h2>Ease-in-out</h2>
+            <p>Yavaş, hızlı, yavaş.</p>
+            <button class="play">Tekrar oynat</button
+            ><svg
+              class="curve"
+              viewBox="-6 -6 212 212"
+              role="img"
+              aria-label="Ease-in-out eğrisi"
+            >
+              <path class="axis" d="M0 0V200H200" />
+              <path class="line-curve" d="M0 200C130 200 70 0 200 0" /></svg
+            ><code>cubic-bezier(0.65, 0, 0.35, 1) · 1200 ms</code>
+          </div>
+          <div class="trio">
+            <figure>
+              <button
+                class="stage"
+                data-from="right"
+                data-ease="cubic-bezier(0.65, 0, 0.35, 1)"
+                aria-label="Ease-in-out ile görsel girişini oynat: From right"
+              >
+                <span class="photo"
+                  ><svg
+                    viewBox="0 40 270 337.5"
+                    preserveAspectRatio="xMidYMid slice"
+                    aria-hidden="true"
+                  >
+                    <defs>
+                      <linearGradient
+                        id="sky-right-ease-in-out"
+                        x1="0"
+                        y1="0"
+                        x2="0"
+                        y2="1"
+                      >
+                        <stop offset="0" stop-color="#1d54b4" />
+                        <stop offset=".55" stop-color="#3171e2" />
+                        <stop offset="1" stop-color="#bdd3f8" />
+                      </linearGradient>
+                    </defs>
+                    <rect
+                      x="0"
+                      y="0"
+                      width="270"
+                      height="480"
+                      rx="0"
+                      fill="url(#sky-right-ease-in-out)"
+                    />
+                    <circle cx="188" cy="128" r="34" fill="#fcfdff" />
+                    <circle
+                      cx="188"
+                      cy="128"
+                      r="52"
+                      fill="#fcfdff"
+                      opacity=".18"
+                    />
+                    <rect
+                      x="34"
+                      y="92"
+                      width="70"
+                      height="12"
+                      rx="6"
+                      fill="#fcfdff"
+                      opacity=".55"
+                    />
+                    <rect
+                      x="60"
+                      y="108"
+                      width="64"
+                      height="10"
+                      rx="5"
+                      fill="#fcfdff"
+                      opacity=".35"
+                    />
+                    <path
+                      d="M0 285L62 205L104 250L170 165L270 280V330H0Z"
+                      fill="#56627a"
+                    />
+                    <path
+                      d="M170 165L196 195L181 191L170 205L157 192L144 198Z"
+                      fill="#f7f9fc"
+                    />
+                    <path
+                      d="M0 300L80 240L150 300L215 255L270 292V340H0Z"
+                      fill="#35425c"
+                    />
+                    <rect
+                      x="0"
+                      y="328"
+                      width="270"
+                      height="152"
+                      rx="0"
+                      fill="#1d54b4"
+                    />
+                    <rect
+                      x="150"
+                      y="350"
+                      width="76"
+                      height="4"
+                      rx="2"
+                      fill="#bdd3f8"
+                      opacity=".6"
+                    />
+                    <rect
+                      x="128"
+                      y="366"
+                      width="112"
+                      height="4"
+                      rx="2"
+                      fill="#bdd3f8"
+                      opacity=".6"
+                    />
+                    <rect
+                      x="164"
+                      y="388"
+                      width="50"
+                      height="4"
+                      rx="2"
+                      fill="#bdd3f8"
+                      opacity=".6"
+                    />
+                    <rect
+                      x="40"
+                      y="412"
+                      width="58"
+                      height="4"
+                      rx="2"
+                      fill="#bdd3f8"
+                      opacity=".6"
+                    />
+                    <rect
+                      x="176"
+                      y="436"
+                      width="60"
+                      height="4"
+                      rx="2"
+                      fill="#bdd3f8"
+                      opacity=".6"
+                    />
+                    <path
+                      d="M0 410Q60 385 112 430T160 480H0Z"
+                      fill="#121a2b"
+                    /></svg
+                ></span>
+              </button>
+              <figcaption>From right</figcaption>
+            </figure>
+            <figure>
+              <button
+                class="stage"
+                data-from="left"
+                data-ease="cubic-bezier(0.65, 0, 0.35, 1)"
+                aria-label="Ease-in-out ile görsel girişini oynat: From left"
+              >
+                <span class="photo"
+                  ><svg
+                    viewBox="0 40 270 337.5"
+                    preserveAspectRatio="xMidYMid slice"
+                    aria-hidden="true"
+                  >
+                    <defs>
+                      <linearGradient
+                        id="sky-left-ease-in-out"
+                        x1="0"
+                        y1="0"
+                        x2="0"
+                        y2="1"
+                      >
+                        <stop offset="0" stop-color="#1d54b4" />
+                        <stop offset=".55" stop-color="#3171e2" />
+                        <stop offset="1" stop-color="#bdd3f8" />
+                      </linearGradient>
+                    </defs>
+                    <rect
+                      x="0"
+                      y="0"
+                      width="270"
+                      height="480"
+                      rx="0"
+                      fill="url(#sky-left-ease-in-out)"
+                    />
+                    <circle cx="188" cy="128" r="34" fill="#fcfdff" />
+                    <circle
+                      cx="188"
+                      cy="128"
+                      r="52"
+                      fill="#fcfdff"
+                      opacity=".18"
+                    />
+                    <rect
+                      x="34"
+                      y="92"
+                      width="70"
+                      height="12"
+                      rx="6"
+                      fill="#fcfdff"
+                      opacity=".55"
+                    />
+                    <rect
+                      x="60"
+                      y="108"
+                      width="64"
+                      height="10"
+                      rx="5"
+                      fill="#fcfdff"
+                      opacity=".35"
+                    />
+                    <path
+                      d="M0 285L62 205L104 250L170 165L270 280V330H0Z"
+                      fill="#56627a"
+                    />
+                    <path
+                      d="M170 165L196 195L181 191L170 205L157 192L144 198Z"
+                      fill="#f7f9fc"
+                    />
+                    <path
+                      d="M0 300L80 240L150 300L215 255L270 292V340H0Z"
+                      fill="#35425c"
+                    />
+                    <rect
+                      x="0"
+                      y="328"
+                      width="270"
+                      height="152"
+                      rx="0"
+                      fill="#1d54b4"
+                    />
+                    <rect
+                      x="150"
+                      y="350"
+                      width="76"
+                      height="4"
+                      rx="2"
+                      fill="#bdd3f8"
+                      opacity=".6"
+                    />
+                    <rect
+                      x="128"
+                      y="366"
+                      width="112"
+                      height="4"
+                      rx="2"
+                      fill="#bdd3f8"
+                      opacity=".6"
+                    />
+                    <rect
+                      x="164"
+                      y="388"
+                      width="50"
+                      height="4"
+                      rx="2"
+                      fill="#bdd3f8"
+                      opacity=".6"
+                    />
+                    <rect
+                      x="40"
+                      y="412"
+                      width="58"
+                      height="4"
+                      rx="2"
+                      fill="#bdd3f8"
+                      opacity=".6"
+                    />
+                    <rect
+                      x="176"
+                      y="436"
+                      width="60"
+                      height="4"
+                      rx="2"
+                      fill="#bdd3f8"
+                      opacity=".6"
+                    />
+                    <path
+                      d="M0 410Q60 385 112 430T160 480H0Z"
+                      fill="#121a2b"
+                    /></svg
+                ></span>
+              </button>
+              <figcaption>From left</figcaption>
+            </figure>
+            <figure>
+              <button
+                class="stage"
+                data-from="up"
+                data-ease="cubic-bezier(0.65, 0, 0.35, 1)"
+                aria-label="Ease-in-out ile görsel girişini oynat: From bottom"
+              >
+                <span class="photo"
+                  ><svg
+                    viewBox="0 40 270 337.5"
+                    preserveAspectRatio="xMidYMid slice"
+                    aria-hidden="true"
+                  >
+                    <defs>
+                      <linearGradient
+                        id="sky-up-ease-in-out"
+                        x1="0"
+                        y1="0"
+                        x2="0"
+                        y2="1"
+                      >
+                        <stop offset="0" stop-color="#1d54b4" />
+                        <stop offset=".55" stop-color="#3171e2" />
+                        <stop offset="1" stop-color="#bdd3f8" />
+                      </linearGradient>
+                    </defs>
+                    <rect
+                      x="0"
+                      y="0"
+                      width="270"
+                      height="480"
+                      rx="0"
+                      fill="url(#sky-up-ease-in-out)"
+                    />
+                    <circle cx="188" cy="128" r="34" fill="#fcfdff" />
+                    <circle
+                      cx="188"
+                      cy="128"
+                      r="52"
+                      fill="#fcfdff"
+                      opacity=".18"
+                    />
+                    <rect
+                      x="34"
+                      y="92"
+                      width="70"
+                      height="12"
+                      rx="6"
+                      fill="#fcfdff"
+                      opacity=".55"
+                    />
+                    <rect
+                      x="60"
+                      y="108"
+                      width="64"
+                      height="10"
+                      rx="5"
+                      fill="#fcfdff"
+                      opacity=".35"
+                    />
+                    <path
+                      d="M0 285L62 205L104 250L170 165L270 280V330H0Z"
+                      fill="#56627a"
+                    />
+                    <path
+                      d="M170 165L196 195L181 191L170 205L157 192L144 198Z"
+                      fill="#f7f9fc"
+                    />
+                    <path
+                      d="M0 300L80 240L150 300L215 255L270 292V340H0Z"
+                      fill="#35425c"
+                    />
+                    <rect
+                      x="0"
+                      y="328"
+                      width="270"
+                      height="152"
+                      rx="0"
+                      fill="#1d54b4"
+                    />
+                    <rect
+                      x="150"
+                      y="350"
+                      width="76"
+                      height="4"
+                      rx="2"
+                      fill="#bdd3f8"
+                      opacity=".6"
+                    />
+                    <rect
+                      x="128"
+                      y="366"
+                      width="112"
+                      height="4"
+                      rx="2"
+                      fill="#bdd3f8"
+                      opacity=".6"
+                    />
+                    <rect
+                      x="164"
+                      y="388"
+                      width="50"
+                      height="4"
+                      rx="2"
+                      fill="#bdd3f8"
+                      opacity=".6"
+                    />
+                    <rect
+                      x="40"
+                      y="412"
+                      width="58"
+                      height="4"
+                      rx="2"
+                      fill="#bdd3f8"
+                      opacity=".6"
+                    />
+                    <rect
+                      x="176"
+                      y="436"
+                      width="60"
+                      height="4"
+                      rx="2"
+                      fill="#bdd3f8"
+                      opacity=".6"
+                    />
+                    <path
+                      d="M0 410Q60 385 112 430T160 480H0Z"
+                      fill="#121a2b"
+                    /></svg
+                ></span>
+              </button>
+              <figcaption>From bottom</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+      <section id="img-linear">
+        <div class="fit">
+          <div class="info">
+            <small>10 · Image entrance</small>
+            <h2>Linear</h2>
+            <p>Sabit hız.</p>
+            <button class="play">Tekrar oynat</button
+            ><svg
+              class="curve"
+              viewBox="-6 -6 212 212"
+              role="img"
+              aria-label="Linear eğrisi"
+            >
+              <path class="axis" d="M0 0V200H200" />
+              <path class="line-curve" d="M0 200C0 200 200 0 200 0" /></svg
+            ><code>linear · 1200 ms</code>
+          </div>
+          <div class="trio">
+            <figure>
+              <button
+                class="stage"
+                data-from="right"
+                data-ease="linear"
+                aria-label="Linear ile görsel girişini oynat: From right"
+              >
+                <span class="photo"
+                  ><svg
+                    viewBox="0 40 270 337.5"
+                    preserveAspectRatio="xMidYMid slice"
+                    aria-hidden="true"
+                  >
+                    <defs>
+                      <linearGradient
+                        id="sky-right-linear"
+                        x1="0"
+                        y1="0"
+                        x2="0"
+                        y2="1"
+                      >
+                        <stop offset="0" stop-color="#1d54b4" />
+                        <stop offset=".55" stop-color="#3171e2" />
+                        <stop offset="1" stop-color="#bdd3f8" />
+                      </linearGradient>
+                    </defs>
+                    <rect
+                      x="0"
+                      y="0"
+                      width="270"
+                      height="480"
+                      rx="0"
+                      fill="url(#sky-right-linear)"
+                    />
+                    <circle cx="188" cy="128" r="34" fill="#fcfdff" />
+                    <circle
+                      cx="188"
+                      cy="128"
+                      r="52"
+                      fill="#fcfdff"
+                      opacity=".18"
+                    />
+                    <rect
+                      x="34"
+                      y="92"
+                      width="70"
+                      height="12"
+                      rx="6"
+                      fill="#fcfdff"
+                      opacity=".55"
+                    />
+                    <rect
+                      x="60"
+                      y="108"
+                      width="64"
+                      height="10"
+                      rx="5"
+                      fill="#fcfdff"
+                      opacity=".35"
+                    />
+                    <path
+                      d="M0 285L62 205L104 250L170 165L270 280V330H0Z"
+                      fill="#56627a"
+                    />
+                    <path
+                      d="M170 165L196 195L181 191L170 205L157 192L144 198Z"
+                      fill="#f7f9fc"
+                    />
+                    <path
+                      d="M0 300L80 240L150 300L215 255L270 292V340H0Z"
+                      fill="#35425c"
+                    />
+                    <rect
+                      x="0"
+                      y="328"
+                      width="270"
+                      height="152"
+                      rx="0"
+                      fill="#1d54b4"
+                    />
+                    <rect
+                      x="150"
+                      y="350"
+                      width="76"
+                      height="4"
+                      rx="2"
+                      fill="#bdd3f8"
+                      opacity=".6"
+                    />
+                    <rect
+                      x="128"
+                      y="366"
+                      width="112"
+                      height="4"
+                      rx="2"
+                      fill="#bdd3f8"
+                      opacity=".6"
+                    />
+                    <rect
+                      x="164"
+                      y="388"
+                      width="50"
+                      height="4"
+                      rx="2"
+                      fill="#bdd3f8"
+                      opacity=".6"
+                    />
+                    <rect
+                      x="40"
+                      y="412"
+                      width="58"
+                      height="4"
+                      rx="2"
+                      fill="#bdd3f8"
+                      opacity=".6"
+                    />
+                    <rect
+                      x="176"
+                      y="436"
+                      width="60"
+                      height="4"
+                      rx="2"
+                      fill="#bdd3f8"
+                      opacity=".6"
+                    />
+                    <path
+                      d="M0 410Q60 385 112 430T160 480H0Z"
+                      fill="#121a2b"
+                    /></svg
+                ></span>
+              </button>
+              <figcaption>From right</figcaption>
+            </figure>
+            <figure>
+              <button
+                class="stage"
+                data-from="left"
+                data-ease="linear"
+                aria-label="Linear ile görsel girişini oynat: From left"
+              >
+                <span class="photo"
+                  ><svg
+                    viewBox="0 40 270 337.5"
+                    preserveAspectRatio="xMidYMid slice"
+                    aria-hidden="true"
+                  >
+                    <defs>
+                      <linearGradient
+                        id="sky-left-linear"
+                        x1="0"
+                        y1="0"
+                        x2="0"
+                        y2="1"
+                      >
+                        <stop offset="0" stop-color="#1d54b4" />
+                        <stop offset=".55" stop-color="#3171e2" />
+                        <stop offset="1" stop-color="#bdd3f8" />
+                      </linearGradient>
+                    </defs>
+                    <rect
+                      x="0"
+                      y="0"
+                      width="270"
+                      height="480"
+                      rx="0"
+                      fill="url(#sky-left-linear)"
+                    />
+                    <circle cx="188" cy="128" r="34" fill="#fcfdff" />
+                    <circle
+                      cx="188"
+                      cy="128"
+                      r="52"
+                      fill="#fcfdff"
+                      opacity=".18"
+                    />
+                    <rect
+                      x="34"
+                      y="92"
+                      width="70"
+                      height="12"
+                      rx="6"
+                      fill="#fcfdff"
+                      opacity=".55"
+                    />
+                    <rect
+                      x="60"
+                      y="108"
+                      width="64"
+                      height="10"
+                      rx="5"
+                      fill="#fcfdff"
+                      opacity=".35"
+                    />
+                    <path
+                      d="M0 285L62 205L104 250L170 165L270 280V330H0Z"
+                      fill="#56627a"
+                    />
+                    <path
+                      d="M170 165L196 195L181 191L170 205L157 192L144 198Z"
+                      fill="#f7f9fc"
+                    />
+                    <path
+                      d="M0 300L80 240L150 300L215 255L270 292V340H0Z"
+                      fill="#35425c"
+                    />
+                    <rect
+                      x="0"
+                      y="328"
+                      width="270"
+                      height="152"
+                      rx="0"
+                      fill="#1d54b4"
+                    />
+                    <rect
+                      x="150"
+                      y="350"
+                      width="76"
+                      height="4"
+                      rx="2"
+                      fill="#bdd3f8"
+                      opacity=".6"
+                    />
+                    <rect
+                      x="128"
+                      y="366"
+                      width="112"
+                      height="4"
+                      rx="2"
+                      fill="#bdd3f8"
+                      opacity=".6"
+                    />
+                    <rect
+                      x="164"
+                      y="388"
+                      width="50"
+                      height="4"
+                      rx="2"
+                      fill="#bdd3f8"
+                      opacity=".6"
+                    />
+                    <rect
+                      x="40"
+                      y="412"
+                      width="58"
+                      height="4"
+                      rx="2"
+                      fill="#bdd3f8"
+                      opacity=".6"
+                    />
+                    <rect
+                      x="176"
+                      y="436"
+                      width="60"
+                      height="4"
+                      rx="2"
+                      fill="#bdd3f8"
+                      opacity=".6"
+                    />
+                    <path
+                      d="M0 410Q60 385 112 430T160 480H0Z"
+                      fill="#121a2b"
+                    /></svg
+                ></span>
+              </button>
+              <figcaption>From left</figcaption>
+            </figure>
+            <figure>
+              <button
+                class="stage"
+                data-from="up"
+                data-ease="linear"
+                aria-label="Linear ile görsel girişini oynat: From bottom"
+              >
+                <span class="photo"
+                  ><svg
+                    viewBox="0 40 270 337.5"
+                    preserveAspectRatio="xMidYMid slice"
+                    aria-hidden="true"
+                  >
+                    <defs>
+                      <linearGradient
+                        id="sky-up-linear"
+                        x1="0"
+                        y1="0"
+                        x2="0"
+                        y2="1"
+                      >
+                        <stop offset="0" stop-color="#1d54b4" />
+                        <stop offset=".55" stop-color="#3171e2" />
+                        <stop offset="1" stop-color="#bdd3f8" />
+                      </linearGradient>
+                    </defs>
+                    <rect
+                      x="0"
+                      y="0"
+                      width="270"
+                      height="480"
+                      rx="0"
+                      fill="url(#sky-up-linear)"
+                    />
+                    <circle cx="188" cy="128" r="34" fill="#fcfdff" />
+                    <circle
+                      cx="188"
+                      cy="128"
+                      r="52"
+                      fill="#fcfdff"
+                      opacity=".18"
+                    />
+                    <rect
+                      x="34"
+                      y="92"
+                      width="70"
+                      height="12"
+                      rx="6"
+                      fill="#fcfdff"
+                      opacity=".55"
+                    />
+                    <rect
+                      x="60"
+                      y="108"
+                      width="64"
+                      height="10"
+                      rx="5"
+                      fill="#fcfdff"
+                      opacity=".35"
+                    />
+                    <path
+                      d="M0 285L62 205L104 250L170 165L270 280V330H0Z"
+                      fill="#56627a"
+                    />
+                    <path
+                      d="M170 165L196 195L181 191L170 205L157 192L144 198Z"
+                      fill="#f7f9fc"
+                    />
+                    <path
+                      d="M0 300L80 240L150 300L215 255L270 292V340H0Z"
+                      fill="#35425c"
+                    />
+                    <rect
+                      x="0"
+                      y="328"
+                      width="270"
+                      height="152"
+                      rx="0"
+                      fill="#1d54b4"
+                    />
+                    <rect
+                      x="150"
+                      y="350"
+                      width="76"
+                      height="4"
+                      rx="2"
+                      fill="#bdd3f8"
+                      opacity=".6"
+                    />
+                    <rect
+                      x="128"
+                      y="366"
+                      width="112"
+                      height="4"
+                      rx="2"
+                      fill="#bdd3f8"
+                      opacity=".6"
+                    />
+                    <rect
+                      x="164"
+                      y="388"
+                      width="50"
+                      height="4"
+                      rx="2"
+                      fill="#bdd3f8"
+                      opacity=".6"
+                    />
+                    <rect
+                      x="40"
+                      y="412"
+                      width="58"
+                      height="4"
+                      rx="2"
+                      fill="#bdd3f8"
+                      opacity=".6"
+                    />
+                    <rect
+                      x="176"
+                      y="436"
+                      width="60"
+                      height="4"
+                      rx="2"
+                      fill="#bdd3f8"
+                      opacity=".6"
+                    />
+                    <path
+                      d="M0 410Q60 385 112 430T160 480H0Z"
+                      fill="#121a2b"
+                    /></svg
+                ></span>
+              </button>
+              <figcaption>From bottom</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+      <section id="img-bezier">
+        <div class="fit">
+          <div class="info">
+            <small>11 · Image entrance</small>
+            <h2>Cubic-bezier</h2>
+            <p>Tam kontrol için kendi tanımladığın özel eğri.</p>
+            <button class="play">Tekrar oynat</button
+            ><svg
+              class="curve"
+              viewBox="-6 -6 212 212"
+              role="img"
+              aria-label="Cubic-bezier eğrisi"
+            >
+              <path class="axis" d="M0 0V200H200" />
+              <path class="line-curve" d="M0 200C140 180 40 20 200 0" /></svg
+            ><code>cubic-bezier(0.7, 0.1, 0.2, 0.9) · 1200 ms</code>
+          </div>
+          <div class="trio">
+            <figure>
+              <button
+                class="stage"
+                data-from="right"
+                data-ease="cubic-bezier(0.7, 0.1, 0.2, 0.9)"
+                aria-label="Cubic-bezier ile görsel girişini oynat: From right"
+              >
+                <span class="photo"
+                  ><svg
+                    viewBox="0 40 270 337.5"
+                    preserveAspectRatio="xMidYMid slice"
+                    aria-hidden="true"
+                  >
+                    <defs>
+                      <linearGradient
+                        id="sky-right-bezier"
+                        x1="0"
+                        y1="0"
+                        x2="0"
+                        y2="1"
+                      >
+                        <stop offset="0" stop-color="#1d54b4" />
+                        <stop offset=".55" stop-color="#3171e2" />
+                        <stop offset="1" stop-color="#bdd3f8" />
+                      </linearGradient>
+                    </defs>
+                    <rect
+                      x="0"
+                      y="0"
+                      width="270"
+                      height="480"
+                      rx="0"
+                      fill="url(#sky-right-bezier)"
+                    />
+                    <circle cx="188" cy="128" r="34" fill="#fcfdff" />
+                    <circle
+                      cx="188"
+                      cy="128"
+                      r="52"
+                      fill="#fcfdff"
+                      opacity=".18"
+                    />
+                    <rect
+                      x="34"
+                      y="92"
+                      width="70"
+                      height="12"
+                      rx="6"
+                      fill="#fcfdff"
+                      opacity=".55"
+                    />
+                    <rect
+                      x="60"
+                      y="108"
+                      width="64"
+                      height="10"
+                      rx="5"
+                      fill="#fcfdff"
+                      opacity=".35"
+                    />
+                    <path
+                      d="M0 285L62 205L104 250L170 165L270 280V330H0Z"
+                      fill="#56627a"
+                    />
+                    <path
+                      d="M170 165L196 195L181 191L170 205L157 192L144 198Z"
+                      fill="#f7f9fc"
+                    />
+                    <path
+                      d="M0 300L80 240L150 300L215 255L270 292V340H0Z"
+                      fill="#35425c"
+                    />
+                    <rect
+                      x="0"
+                      y="328"
+                      width="270"
+                      height="152"
+                      rx="0"
+                      fill="#1d54b4"
+                    />
+                    <rect
+                      x="150"
+                      y="350"
+                      width="76"
+                      height="4"
+                      rx="2"
+                      fill="#bdd3f8"
+                      opacity=".6"
+                    />
+                    <rect
+                      x="128"
+                      y="366"
+                      width="112"
+                      height="4"
+                      rx="2"
+                      fill="#bdd3f8"
+                      opacity=".6"
+                    />
+                    <rect
+                      x="164"
+                      y="388"
+                      width="50"
+                      height="4"
+                      rx="2"
+                      fill="#bdd3f8"
+                      opacity=".6"
+                    />
+                    <rect
+                      x="40"
+                      y="412"
+                      width="58"
+                      height="4"
+                      rx="2"
+                      fill="#bdd3f8"
+                      opacity=".6"
+                    />
+                    <rect
+                      x="176"
+                      y="436"
+                      width="60"
+                      height="4"
+                      rx="2"
+                      fill="#bdd3f8"
+                      opacity=".6"
+                    />
+                    <path
+                      d="M0 410Q60 385 112 430T160 480H0Z"
+                      fill="#121a2b"
+                    /></svg
+                ></span>
+              </button>
+              <figcaption>From right</figcaption>
+            </figure>
+            <figure>
+              <button
+                class="stage"
+                data-from="left"
+                data-ease="cubic-bezier(0.7, 0.1, 0.2, 0.9)"
+                aria-label="Cubic-bezier ile görsel girişini oynat: From left"
+              >
+                <span class="photo"
+                  ><svg
+                    viewBox="0 40 270 337.5"
+                    preserveAspectRatio="xMidYMid slice"
+                    aria-hidden="true"
+                  >
+                    <defs>
+                      <linearGradient
+                        id="sky-left-bezier"
+                        x1="0"
+                        y1="0"
+                        x2="0"
+                        y2="1"
+                      >
+                        <stop offset="0" stop-color="#1d54b4" />
+                        <stop offset=".55" stop-color="#3171e2" />
+                        <stop offset="1" stop-color="#bdd3f8" />
+                      </linearGradient>
+                    </defs>
+                    <rect
+                      x="0"
+                      y="0"
+                      width="270"
+                      height="480"
+                      rx="0"
+                      fill="url(#sky-left-bezier)"
+                    />
+                    <circle cx="188" cy="128" r="34" fill="#fcfdff" />
+                    <circle
+                      cx="188"
+                      cy="128"
+                      r="52"
+                      fill="#fcfdff"
+                      opacity=".18"
+                    />
+                    <rect
+                      x="34"
+                      y="92"
+                      width="70"
+                      height="12"
+                      rx="6"
+                      fill="#fcfdff"
+                      opacity=".55"
+                    />
+                    <rect
+                      x="60"
+                      y="108"
+                      width="64"
+                      height="10"
+                      rx="5"
+                      fill="#fcfdff"
+                      opacity=".35"
+                    />
+                    <path
+                      d="M0 285L62 205L104 250L170 165L270 280V330H0Z"
+                      fill="#56627a"
+                    />
+                    <path
+                      d="M170 165L196 195L181 191L170 205L157 192L144 198Z"
+                      fill="#f7f9fc"
+                    />
+                    <path
+                      d="M0 300L80 240L150 300L215 255L270 292V340H0Z"
+                      fill="#35425c"
+                    />
+                    <rect
+                      x="0"
+                      y="328"
+                      width="270"
+                      height="152"
+                      rx="0"
+                      fill="#1d54b4"
+                    />
+                    <rect
+                      x="150"
+                      y="350"
+                      width="76"
+                      height="4"
+                      rx="2"
+                      fill="#bdd3f8"
+                      opacity=".6"
+                    />
+                    <rect
+                      x="128"
+                      y="366"
+                      width="112"
+                      height="4"
+                      rx="2"
+                      fill="#bdd3f8"
+                      opacity=".6"
+                    />
+                    <rect
+                      x="164"
+                      y="388"
+                      width="50"
+                      height="4"
+                      rx="2"
+                      fill="#bdd3f8"
+                      opacity=".6"
+                    />
+                    <rect
+                      x="40"
+                      y="412"
+                      width="58"
+                      height="4"
+                      rx="2"
+                      fill="#bdd3f8"
+                      opacity=".6"
+                    />
+                    <rect
+                      x="176"
+                      y="436"
+                      width="60"
+                      height="4"
+                      rx="2"
+                      fill="#bdd3f8"
+                      opacity=".6"
+                    />
+                    <path
+                      d="M0 410Q60 385 112 430T160 480H0Z"
+                      fill="#121a2b"
+                    /></svg
+                ></span>
+              </button>
+              <figcaption>From left</figcaption>
+            </figure>
+            <figure>
+              <button
+                class="stage"
+                data-from="up"
+                data-ease="cubic-bezier(0.7, 0.1, 0.2, 0.9)"
+                aria-label="Cubic-bezier ile görsel girişini oynat: From bottom"
+              >
+                <span class="photo"
+                  ><svg
+                    viewBox="0 40 270 337.5"
+                    preserveAspectRatio="xMidYMid slice"
+                    aria-hidden="true"
+                  >
+                    <defs>
+                      <linearGradient
+                        id="sky-up-bezier"
+                        x1="0"
+                        y1="0"
+                        x2="0"
+                        y2="1"
+                      >
+                        <stop offset="0" stop-color="#1d54b4" />
+                        <stop offset=".55" stop-color="#3171e2" />
+                        <stop offset="1" stop-color="#bdd3f8" />
+                      </linearGradient>
+                    </defs>
+                    <rect
+                      x="0"
+                      y="0"
+                      width="270"
+                      height="480"
+                      rx="0"
+                      fill="url(#sky-up-bezier)"
+                    />
+                    <circle cx="188" cy="128" r="34" fill="#fcfdff" />
+                    <circle
+                      cx="188"
+                      cy="128"
+                      r="52"
+                      fill="#fcfdff"
+                      opacity=".18"
+                    />
+                    <rect
+                      x="34"
+                      y="92"
+                      width="70"
+                      height="12"
+                      rx="6"
+                      fill="#fcfdff"
+                      opacity=".55"
+                    />
+                    <rect
+                      x="60"
+                      y="108"
+                      width="64"
+                      height="10"
+                      rx="5"
+                      fill="#fcfdff"
+                      opacity=".35"
+                    />
+                    <path
+                      d="M0 285L62 205L104 250L170 165L270 280V330H0Z"
+                      fill="#56627a"
+                    />
+                    <path
+                      d="M170 165L196 195L181 191L170 205L157 192L144 198Z"
+                      fill="#f7f9fc"
+                    />
+                    <path
+                      d="M0 300L80 240L150 300L215 255L270 292V340H0Z"
+                      fill="#35425c"
+                    />
+                    <rect
+                      x="0"
+                      y="328"
+                      width="270"
+                      height="152"
+                      rx="0"
+                      fill="#1d54b4"
+                    />
+                    <rect
+                      x="150"
+                      y="350"
+                      width="76"
+                      height="4"
+                      rx="2"
+                      fill="#bdd3f8"
+                      opacity=".6"
+                    />
+                    <rect
+                      x="128"
+                      y="366"
+                      width="112"
+                      height="4"
+                      rx="2"
+                      fill="#bdd3f8"
+                      opacity=".6"
+                    />
+                    <rect
+                      x="164"
+                      y="388"
+                      width="50"
+                      height="4"
+                      rx="2"
+                      fill="#bdd3f8"
+                      opacity=".6"
+                    />
+                    <rect
+                      x="40"
+                      y="412"
+                      width="58"
+                      height="4"
+                      rx="2"
+                      fill="#bdd3f8"
+                      opacity=".6"
+                    />
+                    <rect
+                      x="176"
+                      y="436"
+                      width="60"
+                      height="4"
+                      rx="2"
+                      fill="#bdd3f8"
+                      opacity=".6"
+                    />
+                    <path
+                      d="M0 410Q60 385 112 430T160 480H0Z"
+                      fill="#121a2b"
+                    /></svg
+                ></span>
+              </button>
+              <figcaption>From bottom</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+      <section id="img-asym">
+        <div class="fit">
+          <div class="info">
+            <small>12 · Image entrance</small>
+            <h2>Asymmetric easing</h2>
+            <p>Farklı oranlarda hızlanıp yavaşlayan eğri.</p>
+            <button class="play">Tekrar oynat</button
+            ><svg
+              class="curve"
+              viewBox="-6 -6 212 212"
+              role="img"
+              aria-label="Asymmetric easing eğrisi"
+            >
+              <path class="axis" d="M0 0V200H200" />
+              <path class="line-curve" d="M0 200C100 200 10 0 200 0" /></svg
+            ><code>cubic-bezier(0.5, 0, 0.05, 1) · 1200 ms</code>
+          </div>
+          <div class="trio">
+            <figure>
+              <button
+                class="stage"
+                data-from="right"
+                data-ease="cubic-bezier(0.5, 0, 0.05, 1)"
+                aria-label="Asymmetric easing ile görsel girişini oynat: From right"
+              >
+                <span class="photo"
+                  ><svg
+                    viewBox="0 40 270 337.5"
+                    preserveAspectRatio="xMidYMid slice"
+                    aria-hidden="true"
+                  >
+                    <defs>
+                      <linearGradient
+                        id="sky-right-asym"
+                        x1="0"
+                        y1="0"
+                        x2="0"
+                        y2="1"
+                      >
+                        <stop offset="0" stop-color="#1d54b4" />
+                        <stop offset=".55" stop-color="#3171e2" />
+                        <stop offset="1" stop-color="#bdd3f8" />
+                      </linearGradient>
+                    </defs>
+                    <rect
+                      x="0"
+                      y="0"
+                      width="270"
+                      height="480"
+                      rx="0"
+                      fill="url(#sky-right-asym)"
+                    />
+                    <circle cx="188" cy="128" r="34" fill="#fcfdff" />
+                    <circle
+                      cx="188"
+                      cy="128"
+                      r="52"
+                      fill="#fcfdff"
+                      opacity=".18"
+                    />
+                    <rect
+                      x="34"
+                      y="92"
+                      width="70"
+                      height="12"
+                      rx="6"
+                      fill="#fcfdff"
+                      opacity=".55"
+                    />
+                    <rect
+                      x="60"
+                      y="108"
+                      width="64"
+                      height="10"
+                      rx="5"
+                      fill="#fcfdff"
+                      opacity=".35"
+                    />
+                    <path
+                      d="M0 285L62 205L104 250L170 165L270 280V330H0Z"
+                      fill="#56627a"
+                    />
+                    <path
+                      d="M170 165L196 195L181 191L170 205L157 192L144 198Z"
+                      fill="#f7f9fc"
+                    />
+                    <path
+                      d="M0 300L80 240L150 300L215 255L270 292V340H0Z"
+                      fill="#35425c"
+                    />
+                    <rect
+                      x="0"
+                      y="328"
+                      width="270"
+                      height="152"
+                      rx="0"
+                      fill="#1d54b4"
+                    />
+                    <rect
+                      x="150"
+                      y="350"
+                      width="76"
+                      height="4"
+                      rx="2"
+                      fill="#bdd3f8"
+                      opacity=".6"
+                    />
+                    <rect
+                      x="128"
+                      y="366"
+                      width="112"
+                      height="4"
+                      rx="2"
+                      fill="#bdd3f8"
+                      opacity=".6"
+                    />
+                    <rect
+                      x="164"
+                      y="388"
+                      width="50"
+                      height="4"
+                      rx="2"
+                      fill="#bdd3f8"
+                      opacity=".6"
+                    />
+                    <rect
+                      x="40"
+                      y="412"
+                      width="58"
+                      height="4"
+                      rx="2"
+                      fill="#bdd3f8"
+                      opacity=".6"
+                    />
+                    <rect
+                      x="176"
+                      y="436"
+                      width="60"
+                      height="4"
+                      rx="2"
+                      fill="#bdd3f8"
+                      opacity=".6"
+                    />
+                    <path
+                      d="M0 410Q60 385 112 430T160 480H0Z"
+                      fill="#121a2b"
+                    /></svg
+                ></span>
+              </button>
+              <figcaption>From right</figcaption>
+            </figure>
+            <figure>
+              <button
+                class="stage"
+                data-from="left"
+                data-ease="cubic-bezier(0.5, 0, 0.05, 1)"
+                aria-label="Asymmetric easing ile görsel girişini oynat: From left"
+              >
+                <span class="photo"
+                  ><svg
+                    viewBox="0 40 270 337.5"
+                    preserveAspectRatio="xMidYMid slice"
+                    aria-hidden="true"
+                  >
+                    <defs>
+                      <linearGradient
+                        id="sky-left-asym"
+                        x1="0"
+                        y1="0"
+                        x2="0"
+                        y2="1"
+                      >
+                        <stop offset="0" stop-color="#1d54b4" />
+                        <stop offset=".55" stop-color="#3171e2" />
+                        <stop offset="1" stop-color="#bdd3f8" />
+                      </linearGradient>
+                    </defs>
+                    <rect
+                      x="0"
+                      y="0"
+                      width="270"
+                      height="480"
+                      rx="0"
+                      fill="url(#sky-left-asym)"
+                    />
+                    <circle cx="188" cy="128" r="34" fill="#fcfdff" />
+                    <circle
+                      cx="188"
+                      cy="128"
+                      r="52"
+                      fill="#fcfdff"
+                      opacity=".18"
+                    />
+                    <rect
+                      x="34"
+                      y="92"
+                      width="70"
+                      height="12"
+                      rx="6"
+                      fill="#fcfdff"
+                      opacity=".55"
+                    />
+                    <rect
+                      x="60"
+                      y="108"
+                      width="64"
+                      height="10"
+                      rx="5"
+                      fill="#fcfdff"
+                      opacity=".35"
+                    />
+                    <path
+                      d="M0 285L62 205L104 250L170 165L270 280V330H0Z"
+                      fill="#56627a"
+                    />
+                    <path
+                      d="M170 165L196 195L181 191L170 205L157 192L144 198Z"
+                      fill="#f7f9fc"
+                    />
+                    <path
+                      d="M0 300L80 240L150 300L215 255L270 292V340H0Z"
+                      fill="#35425c"
+                    />
+                    <rect
+                      x="0"
+                      y="328"
+                      width="270"
+                      height="152"
+                      rx="0"
+                      fill="#1d54b4"
+                    />
+                    <rect
+                      x="150"
+                      y="350"
+                      width="76"
+                      height="4"
+                      rx="2"
+                      fill="#bdd3f8"
+                      opacity=".6"
+                    />
+                    <rect
+                      x="128"
+                      y="366"
+                      width="112"
+                      height="4"
+                      rx="2"
+                      fill="#bdd3f8"
+                      opacity=".6"
+                    />
+                    <rect
+                      x="164"
+                      y="388"
+                      width="50"
+                      height="4"
+                      rx="2"
+                      fill="#bdd3f8"
+                      opacity=".6"
+                    />
+                    <rect
+                      x="40"
+                      y="412"
+                      width="58"
+                      height="4"
+                      rx="2"
+                      fill="#bdd3f8"
+                      opacity=".6"
+                    />
+                    <rect
+                      x="176"
+                      y="436"
+                      width="60"
+                      height="4"
+                      rx="2"
+                      fill="#bdd3f8"
+                      opacity=".6"
+                    />
+                    <path
+                      d="M0 410Q60 385 112 430T160 480H0Z"
+                      fill="#121a2b"
+                    /></svg
+                ></span>
+              </button>
+              <figcaption>From left</figcaption>
+            </figure>
+            <figure>
+              <button
+                class="stage"
+                data-from="up"
+                data-ease="cubic-bezier(0.5, 0, 0.05, 1)"
+                aria-label="Asymmetric easing ile görsel girişini oynat: From bottom"
+              >
+                <span class="photo"
+                  ><svg
+                    viewBox="0 40 270 337.5"
+                    preserveAspectRatio="xMidYMid slice"
+                    aria-hidden="true"
+                  >
+                    <defs>
+                      <linearGradient
+                        id="sky-up-asym"
+                        x1="0"
+                        y1="0"
+                        x2="0"
+                        y2="1"
+                      >
+                        <stop offset="0" stop-color="#1d54b4" />
+                        <stop offset=".55" stop-color="#3171e2" />
+                        <stop offset="1" stop-color="#bdd3f8" />
+                      </linearGradient>
+                    </defs>
+                    <rect
+                      x="0"
+                      y="0"
+                      width="270"
+                      height="480"
+                      rx="0"
+                      fill="url(#sky-up-asym)"
+                    />
+                    <circle cx="188" cy="128" r="34" fill="#fcfdff" />
+                    <circle
+                      cx="188"
+                      cy="128"
+                      r="52"
+                      fill="#fcfdff"
+                      opacity=".18"
+                    />
+                    <rect
+                      x="34"
+                      y="92"
+                      width="70"
+                      height="12"
+                      rx="6"
+                      fill="#fcfdff"
+                      opacity=".55"
+                    />
+                    <rect
+                      x="60"
+                      y="108"
+                      width="64"
+                      height="10"
+                      rx="5"
+                      fill="#fcfdff"
+                      opacity=".35"
+                    />
+                    <path
+                      d="M0 285L62 205L104 250L170 165L270 280V330H0Z"
+                      fill="#56627a"
+                    />
+                    <path
+                      d="M170 165L196 195L181 191L170 205L157 192L144 198Z"
+                      fill="#f7f9fc"
+                    />
+                    <path
+                      d="M0 300L80 240L150 300L215 255L270 292V340H0Z"
+                      fill="#35425c"
+                    />
+                    <rect
+                      x="0"
+                      y="328"
+                      width="270"
+                      height="152"
+                      rx="0"
+                      fill="#1d54b4"
+                    />
+                    <rect
+                      x="150"
+                      y="350"
+                      width="76"
+                      height="4"
+                      rx="2"
+                      fill="#bdd3f8"
+                      opacity=".6"
+                    />
+                    <rect
+                      x="128"
+                      y="366"
+                      width="112"
+                      height="4"
+                      rx="2"
+                      fill="#bdd3f8"
+                      opacity=".6"
+                    />
+                    <rect
+                      x="164"
+                      y="388"
+                      width="50"
+                      height="4"
+                      rx="2"
+                      fill="#bdd3f8"
+                      opacity=".6"
+                    />
+                    <rect
+                      x="40"
+                      y="412"
+                      width="58"
+                      height="4"
+                      rx="2"
+                      fill="#bdd3f8"
+                      opacity=".6"
+                    />
+                    <rect
+                      x="176"
+                      y="436"
+                      width="60"
+                      height="4"
+                      rx="2"
+                      fill="#bdd3f8"
+                      opacity=".6"
+                    />
+                    <path
+                      d="M0 410Q60 385 112 430T160 480H0Z"
+                      fill="#121a2b"
+                    /></svg
+                ></span>
+              </button>
+              <figcaption>From bottom</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+    </main>
+    <script>
+      const out = 'cubic-bezier(0.16,1,0.3,1)',
+        soft = 'cubic-bezier(0.22,1,0.36,1)'
+      const from = (transform, extra = {}) => [
+        { opacity: 0, transform, ...extra },
+        {
+          opacity: 1,
+          transform: 'none',
+          ...(extra.filter ? { filter: 'blur(0px)' } : {})
+        }
+      ]
+      /* [kareler, süre, kelimeler arası gecikme, eğri] */
+      const FX = {
+        blur: [
+          from('translateY(8px)', { filter: 'blur(14px)' }),
+          600,
+          180,
+          soft
+        ],
+        up: [from('translateY(24px)'), 700, 120, out],
+        right: [from('translateX(80px)'), 750, 110, out],
+        left: [from('translateX(-80px)'), 750, 110, out],
+        down: [from('translateY(-24px)'), 700, 120, out],
+        reveal: [
+          [
+            { clipPath: 'inset(-20% 100% -20% 0)' },
+            { clipPath: 'inset(-20% -5% -20% 0)' }
+          ],
+          900,
+          320,
+          'cubic-bezier(0.65,0,0.35,1)'
+        ]
+      }
+      const play = (stage) => {
+        if (stage.dataset.ease) {
+          const ph = stage.querySelector('.photo')
+          ph.getAnimations().forEach((a) => a.cancel())
+          /* aynı eğri, üç yön: sağdan, soldan, aşağıdan */
+          const start = { right: '135% 0', left: '-135% 0', up: '0 165%' }[
+            stage.dataset.from
+          ]
+          ph.animate(
+            [
+              { translate: start, opacity: 0 },
+              { translate: '0 0', opacity: 1 }
+            ],
+            {
+              duration: 1200,
+              delay: 300,
+              easing: stage.dataset.ease,
+              fill: 'backwards'
+            }
+          )
+          return
+        }
+        const [k, duration, , easing] = FX[stage.dataset.fx]
+        const fx = stage.dataset.fx,
+          words = [...stage.querySelectorAll('.w')]
+        /* önce tutarlı, sonra görseller; en son vurgu bandı */
+        words.forEach((w, i) => {
+          w.getAnimations().forEach((a) => a.cancel())
+          w.animate(k, {
+            duration,
+            easing,
+            delay: 250 + i * 500,
+            fill: 'backwards'
+          })
+        })
+        const band = stage.querySelector('.band')
+        band.getAnimations().forEach((a) => a.cancel())
+        band.animate(
+          [{ backgroundSize: '0% 100%' }, { backgroundSize: '100% 100%' }],
+          {
+            duration: 600,
+            easing: 'cubic-bezier(0.65,0,0.35,1)',
+            delay: 750 + duration,
+            fill: 'backwards'
+          }
+        )
+      }
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
+      let loop
+      /* yalnızca ekrandaki efekt oynar ve tekrarlar */
+      const start = (sec) => {
+        clearInterval(loop)
+        const list = [...sec.querySelectorAll('.stage')],
+          run = () => list.forEach(play)
+        run()
+        if (!reduce) loop = setInterval(run, 3600)
+      }
+      const sections = [...document.querySelectorAll('section')]
+      sections.forEach((sec) =>
+        sec
+          .querySelectorAll('button')
+          .forEach((b) => (b.onclick = () => start(sec)))
+      )
+      const fit = () =>
+        document.querySelectorAll('.fit').forEach((f) => {
+          if (innerWidth < 900) {
+            f.style.scale = ''
+            return
+          }
+          f.style.scale = Math.min(
+            f.parentElement.clientWidth / 1600,
+            f.parentElement.clientHeight / 900
+          )
+        })
+      addEventListener('resize', fit)
+      fit()
+      document.fonts.ready.then(() => {
+        if (reduce) return
+        const io = new IntersectionObserver(
+          (es) =>
+            es.forEach((x) => {
+              if (x.isIntersecting) start(x.target)
+            }),
+          { threshold: 0.6 }
+        )
+        sections.forEach((sec) => io.observe(sec))
+      })
+    </script>
+  </body>
+</html>
