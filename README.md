@@ -68,3 +68,10 @@ Tarayıcıda "hareketi azalt" tercihi açıksa `motion.html` kendiliğinden oyna
 
 - Sayfalar ve dokümanlar elle yazıldı; birbirine otomatik bağlı değil. Bir sayfada değişiklik yaparsan ilgili `.md` dosyasını da güncelle.
 - Fontlar Google Fonts'tan indirildi.
+
+## Kaynaklar
+
+- [Coolors, trend paletler](https://coolors.co/palettes/trending): palet ilhamı
+- [Adobe Color, renk çarkı](https://color.adobe.com/create/color-wheel): renk uyumu ve ton türetme
+- [Fontshare](https://www.fontshare.com/): ücretsiz fontlar
+- [Google Fonts](https://fonts.google.com/): ücretsiz fontlar
